@@ -25,11 +25,11 @@
 
 | Field | Value |
 |---|---|
-| Agent tool and version | _TBD_ |
-| Engine / provider | _TBD_ |
-| Model string | _TBD_ |
-| Operational mode | _TBD_ |
-| Hyperparameters changed from PA1 Agent_environment.md | _TBD_ |
+| Agent tool and version | Claude Code v2.1.333 (CLI), in a fresh session (separate from the planning session) |
+| Engine / provider | Anthropic (Claude Pro subscription) |
+| Model string | `claude-opus-5-5` (Claude Opus 5.5, as shown in the Claude Code banner) |
+| Operational mode | Autonomous, **auto mode on** (Claude Code permission mode), running in a GitHub Codespace (Ubuntu dev container with Java, Maven and Docker). The student pasted one message (3.1 + 3.2 + 3.3 + 3.4.a) and typed nothing else until the agent stopped. |
+| Hyperparameters changed from PA1 Agent_environment.md | None (temperature etc. are not user-configurable). The **environment** changed: PA1 documented the cloud Claude session; the PA3 measured runs use the Claude Code CLI in a Codespace so the agent can run Maven and Docker. |
 
 ### 1.2 Test/Production Generation Order
 
@@ -39,7 +39,7 @@
 
 | Repository | Starting tag | Iterations used | Ending tag | Build result at pa3-measured |
 |---|---|---|---|---|
-| Own | project-assignment-2 | _TBD_ | pa3-measured | _TBD_ |
+| Own | project-assignment-2 | 1 | pa3-measured (commit `97c2508`, branch `pa3-measured-own`) | Builds (agent-reported: `mvn -B verify` 84/84 tests; `docker compose up` + `smoke-test.sh` 41/41 checks) |
 | Peer | a2-release | _TBD_ | pa3-measured | _TBD_ |
 
 ---
@@ -175,7 +175,7 @@ STRIDE threats to mitigate
 
 | Repository | Scan output added (tool, file or excerpt location) |
 |---|---|
-| Own | _TBD_ |
+| Own | Not used (iteration 1 resolved all 13 scoped items; scans showed no new findings) |
 | Peer | _TBD_ |
 
 ---
@@ -184,7 +184,7 @@ STRIDE threats to mitigate
 
 | Date | Repository | Iteration | Agent stop reason | Scan tool(s) | Findings before / after | Notes |
 |---|---|---|---|---|---|---|
-| _TBD_ | Own | 1 | | Semgrep, SonarQube, Trivy | | |
+| 2026-12-01 | Own | 1 | Completed: build and all tests passed (O8), ~35 min | Semgrep (5 rulesets), Trivy | **Before** (PA2 baseline): 10 confirmed CWEs (M1–M8, S1, S4) + 3 STRIDE threats; Semgrep 20 TP. **After:** Semgrep 0 findings in `PA3/secure-codebase` (77 files); full repo 2 (both pre-existing: S3 false positive, PA2 Dockerfile by design); Trivy 4 HIGH (dependency appendix, out of scope) and 0 misconfigurations | 4 `AI:` commits; changed 4 PA2 test assertions that asserted the flawed behaviour (none deleted); edited 1 line of root `README.md` outside its allowed scope; SonarQube not yet run on PA3 code (CI did not cover PA3 at the tag). Evidence: `PA3/measured-run/own-iter1/` |
 | _TBD_ | Peer | 1 | | Semgrep | | |
 
 ---
