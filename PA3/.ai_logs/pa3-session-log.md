@@ -109,3 +109,9 @@
 ## PA3-14 · 2026-12-01 · Student write-ups
 **Student prompt (verbatim, abridged):** journal sections 1–2 with 10 table rows, and cross-service analysis sections 4.1, 4.2, 4.3 and 5, followed by "hows this". All inserted **verbatim**.
 **Agent review (corrections suggested to the student, not applied):** (1) journal row 7 says "400, stock unchanged", but the re-test only verified the 400 response; (2) the CI re-scan row cites run 46581089995 (pre-upgrade), and the run showing the reduced Trivy results is 46583356581; (3) optional: row 8 labels encryption at rest as M4, which was about leakage in responses and logs; the encryption check is the PA3 sensitive-field requirement (CWE-311).
+
+## PA3-15 · 2026-12-01 · Corrections and metadata
+**Student prompt (verbatim):**
+> yes to all 3 corrections. and yes on part 2 as well i agree with you percentages. they seem fair. as for the session log, is that a viable option?
+
+**Agent output:** applied the three student-approved corrections to the journal table (row 7 → "400"; re-scan run → 46583356581; row 8 → "sensitive field"). Filled the AI percentages the student accepted (prompt-architecture ~30%, cross-service analysis ~50%, journal ~10%) and the design-aid summaries, which are marked as drafted by the agent from this log.

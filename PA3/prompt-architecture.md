@@ -13,8 +13,8 @@
 
 ## AI DELIVERABLE METADATA BLOCK
 
-- **Conceptual AI Contribution to this document:** _TBD at submission_. Section 3 prompt text is written by the student. The AI agent (Claude, `claude-opus-5-5`) set up the template, prefilled the factual tables (2.1 from `PA2/sast-triage-report.md`) and reviewed the prompts against the PA3 requirements.
-- **Summary of design-aid prompts:** _TBD_
+- **Conceptual AI Contribution to this document:** **~30%**. Section 3 prompt text is written by the student. The AI agent (Claude, `claude-opus-5-5`) set up the template, prefilled the factual tables (2.1 from `PA2/sast-triage-report.md`) and reviewed the prompts against the PA3 requirements.
+- **Summary of design-aid prompts:** *(drafted by the agent from the session log)* The student asked the agent to read the PA3 brief, templates and domain definitions, to check each prompt section he wrote (3.1, 3.2, 3.3, 3.4.a, 3.4.b) against the PA3 requirements, and to assemble the exact prompt files for the measured runs. Every prompt in Section 3 is the student's own text, revised after the agent's review comments.
 - **Chat share link(s) or appendix path in ./.ai_logs/:** [`PA3/.ai_logs/pa3-session-log.md`](.ai_logs/pa3-session-log.md)
 
 ---

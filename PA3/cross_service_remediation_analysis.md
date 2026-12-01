@@ -10,8 +10,8 @@
 
 ## AI DELIVERABLE METADATA BLOCK
 
-- **Conceptual AI Contribution to this document:** _TBD at submission_. Sections 1–3 (facts and results tables) were compiled by the Claude agent (`claude-opus-5-5`) from the measured-run transcripts, scans, CI runs and the student's manual re-tests. Sections 4–5 are written by the student.
-- **Summary of design-aid prompts:** _TBD_
+- **Conceptual AI Contribution to this document:** **~50%**. Sections 1–3 (facts and results tables) were compiled by the Claude agent (`claude-opus-5-5`) from the measured-run transcripts, scans, CI runs and the student's manual re-tests. Sections 4–5 are written by the student.
+- **Summary of design-aid prompts:** *(drafted by the agent from the session log)* The student asked the agent to plan PA3, check the peer and own measured-run results, and run CI and re-tests. The agent compiled the facts and results tables (Sections 1–3) from transcripts, scans and CI. The student wrote the comparative analysis and limitations (Sections 4–5) and accepted the agent's corrections.
 - **Chat share link(s) or appendix path in ./.ai_logs/:** [`.ai_logs/pa3-session-log.md`](.ai_logs/pa3-session-log.md), [`.ai_logs/phase3_trackA.md`](.ai_logs/phase3_trackA.md), [`.ai_logs/phase3_trackB.md`](.ai_logs/phase3_trackB.md)
 
 ---

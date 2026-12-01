@@ -6,7 +6,7 @@
 - **AI Tools / Models Used (if changed from Phase 2):** Measured runs: Claude Code CLI v2.1.333 in GitHub Codespaces, model `claude-opus-5-5` (Opus 5.5), auto mode, effort medium. Planning, post-measured hardening and documentation: the same Claude agentic session as Phase 2 (`claude-opus-5-5`).
 - **Telemetry Log Files / Links:** [`/PA3/.ai_logs/phase3_trackA.md`](phase3_trackA.md) | [`/PA3/.ai_logs/phase3_trackB.md`](phase3_trackB.md)
 
-> **AI Deliverable Metadata Block:** Header and telemetry links filled by the Claude agent (factual). Sections 1 and 2 are written by the student (re-test evidence: `PA3/evidence/`). Conceptual AI contribution to the reflection text: _TBD (student)_.
+> **AI Deliverable Metadata Block:** Header and telemetry links filled by the Claude agent (factual). Sections 1 and 2 are written by the student (re-test evidence: `PA3/evidence/`). Conceptual AI contribution: **~10% AI** (header and telemetry links); the reflection text and test log are the student's.
 
 ---
 
@@ -30,7 +30,7 @@ I re-ran the attacks myself against the running stack, instead of relying on the
 | 2026-12-01 | All routes / CWE-613 | Expired token | 401 |
 | 2026-12-01 | GET /tickets/{id} / CWE-639 | bob reads alice's ticket | 404 |
 | 2026-12-01 | PUT /tickets/{id} / CWE-862 (M2) | alice approves her own ticket | 403 |
-| 2026-12-01 | POST /tickets / CWE-1284 (M1) | PA2 attack with quantity -5 | 400, stock unchanged |
-| 2026-12-01 | Database / CWE-311 (M4) | Checked the license key column | Stored as v1: ciphertext |
+| 2026-12-01 | POST /tickets / CWE-1284 (M1) | PA2 attack with quantity -5 | 400 |
+| 2026-12-01 | Database / CWE-311 (sensitive field) | Checked the license key column | Stored as v1: ciphertext |
 | 2026-12-01 | Repository / CWE-798 (M8) | Checked git for .env, .pem and keys/ | None committed |
-| 2026-12-01 | PA3/secure-codebase | CI re-scan (run 46581089995): Semgrep, SonarQube, Trivy | Semgrep 0, SonarQube 1 false positive (CSRF off on a token-only API), Trivy reduced after the Spring Boot upgrade |
+| 2026-12-01 | PA3/secure-codebase | CI re-scan (run 46583356581): Semgrep, SonarQube, Trivy | Semgrep 0, SonarQube 1 false positive (CSRF off on a token-only API), Trivy reduced after the Spring Boot upgrade |
