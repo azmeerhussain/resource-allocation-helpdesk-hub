@@ -78,18 +78,18 @@ The student's own Semgrep run on `a2-release` (same 5 rulesets) found **0 findin
 
 ### 4.1 Effectiveness: Own vs. Peer
 
-> ✍️ **[STUDENT ANALYSIS TEXT HERE]**
+Both runs covered everything they targeted in a single iteration. My repo had 10 specific findings with locations, so the agent had clear targets and I could check each one. Semgrep found nothing in Arshdeep's repo, so the agent worked only from the general constraints. One rule ended up partial: faculty download access only works in tests, because the course data doesn't load in Docker Compose.
 
 ### 4.2 Agent Behavior
 
-> ✍️ **[STUDENT ANALYSIS TEXT HERE]**
+On Arshdeep's repo, the agent followed his repo's own agent rules over my prompt. It asked before committing, used his commit label and edited his AI logs. On mine, it rewrote 4 PA2 test assertions and edited the root README, which was outside the folder it was allowed to change. It also skipped the README line ranges the brief asks for.
 
 ### 4.3 Prompt Architecture Lessons
 
-> ✍️ **[STUDENT ANALYSIS TEXT HERE]**
+Keeping 3.1–3.3 generic and putting the service details in 3.4 made the same prompt work on both repos. 3.4.b had to cover Gradle and Java 17, the missing health endpoint, the admin-only purge rule and the gap in the mock data. Next time I'd tell the agent to ignore repo-local agent instructions, list every required deliverable and say whether old test assertions can be changed.
 
 ---
 
 ## SECTION 5: LIMITATIONS NOTE ON PEER TRIAGE QUALITY
 
-> ✍️ **[STUDENT LIMITATIONS TEXT HERE]**
+I only scanned Arshdeep's repo with Semgrep, and finding 0 doesn't mean there were no flaws. I'm also less familiar with his domain. Most of the peer results come from the agent's report rather than tests I ran myself, and I didn't review his code line by line.

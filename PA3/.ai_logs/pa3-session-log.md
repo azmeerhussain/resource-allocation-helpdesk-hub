@@ -105,3 +105,7 @@
 ## PA3-13 · 2026-12-01 · Student manual re-tests and cross-service analysis skeleton
 **Student action:** ran `bash manual-retest.sh` (agent-written script, after a multi-line paste was folded by the terminal). All 9 checks passed. Screenshot saved to `PA3/evidence/`.
 **Agent output:** `PA3/cross_service_remediation_analysis.md` from the template, with Sections 1–3 (facts and results tables) compiled from the transcripts, scans, CI runs and re-tests. Peer rows are explicitly marked as agent-reported and not independently re-tested. Sections 4–5 are left for the student.
+
+## PA3-14 · 2026-12-01 · Student write-ups
+**Student prompt (verbatim, abridged):** journal sections 1–2 with 10 table rows, and cross-service analysis sections 4.1, 4.2, 4.3 and 5, followed by "hows this". All inserted **verbatim**.
+**Agent review (corrections suggested to the student, not applied):** (1) journal row 7 says "400, stock unchanged", but the re-test only verified the 400 response; (2) the CI re-scan row cites run 46581089995 (pre-upgrade), and the run showing the reduced Trivy results is 46583356581; (3) optional: row 8 labels encryption at rest as M4, which was about leakage in responses and logs; the encryption check is the PA3 sensitive-field requirement (CWE-311).
