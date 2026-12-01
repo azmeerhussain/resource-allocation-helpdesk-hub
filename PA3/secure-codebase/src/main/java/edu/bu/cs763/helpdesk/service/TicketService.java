@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C3/C4/C5/M1/M3/M4/M5/M6/T1/T2: ownership, role and row checks, locks, unique keys, state fix, audit identity)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed canSee(), lockVisible(), transition() and allocate(), instructors only get their own tickets and get a 404 for anyone else's, only admin can approve or allocate and never on their own ticket, rows are locked in a fixed order before stock is checked, rejecting an approved ticket now releases RESERVED, and each license allocation gets its own LIC- key
  * Confidence         : Medium
  * ======================================================================================
  */

@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: C2/C4/M2: authentication on every route but health, role table, deny by default)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed the route rules, only /actuator/health is public, each route is limited to admin or faculty_instructor, anything not listed is denied, and the rate limit filter runs after the token check
  * Confidence         : Medium
  * ======================================================================================
  */

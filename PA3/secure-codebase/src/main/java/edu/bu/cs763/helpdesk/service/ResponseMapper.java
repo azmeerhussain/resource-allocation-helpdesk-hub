@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: C6: the only place the sensitive field is decrypted, for allowed callers only)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed asset() and issuedToken(), this is the only place keys get decrypted, asset keys only go to admin, and allocation keys only go to admin or that allocation's requester, everyone else gets null
  * Confidence         : Medium
  * ======================================================================================
  */

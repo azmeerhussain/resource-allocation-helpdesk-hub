@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: C1: RS256-only JWT validation, trusted key source only, iss/aud/exp/nbf with <= 60 s skew)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed buildDecoder() and StrictKeySelector, only accepts RS256 with a known key ID, ignores any key or key URL in the token header (jku, jwk, x5u, x5c), checks iss, aud, exp and sub with at most 60 seconds of skew, and refuses to start without the issuer key
  * Confidence         : Medium
  * ======================================================================================
  */

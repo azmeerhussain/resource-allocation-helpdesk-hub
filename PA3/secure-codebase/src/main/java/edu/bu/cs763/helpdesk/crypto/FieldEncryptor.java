@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: C6/C7: AES-256-GCM, unique nonce, key from the environment, refuses to start without it)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed encrypt() and decrypt(), uses AES-256-GCM with a new random 12-byte nonce each time and the column name as extra authenticated data, and refuses to start if the key is missing or isn't exactly 32 bytes
  * Confidence         : Medium
  * ======================================================================================
  */

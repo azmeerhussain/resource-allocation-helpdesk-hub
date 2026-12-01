@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C5: allocations filtered to linked courses/labs; M4: keys not logged)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: Azmeer Hussain, 2026-12-01 - reviewed visibleActive(), admin sees everything, an instructor only sees allocations they requested or that are in their courses or labs, and keys in the summary only come back for callers allowed to decrypt them
  * Confidence         : Medium
  * ======================================================================================
  */
