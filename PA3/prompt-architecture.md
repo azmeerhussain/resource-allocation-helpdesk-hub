@@ -33,7 +33,7 @@
 
 ### 1.2 Test/Production Generation Order
 
-**Order used:** Together · **Brief reason:** _TBD (student)_
+**Order used:** Together · **Brief reason:** I chose Together because the security fixes and their tests depend on each other, so writing them side by side lets the agent check each fix right away without adding an extra step to the run.
 
 ### 1.3 Iteration Count (measured run, maximum 2 per repository)
 
@@ -155,7 +155,7 @@ Findings to fix (full details in PA2/sast-triage-report.md, section 2.1)
 - M6 reviewedBy, allocatedBy and the audit actor are text the caller types in, and deleting a ticket wipes its history: TicketService.java:200, 301, TicketEventRepository
 - M7 Error messages send back internal IDs and stock or balance numbers: ApiExceptionHandler.java:43
 - M8 Hardcoded and default database passwords, and Postgres exposed on port 5432: docker-compose.yml:19, 21, 39, application.yml:19
-- S1 GitHub Actions pinned to version tags instead of commit SHAs: .github/workflows/devsecops.yml
+- S1 GitHub Actions pinned to version tags instead of commit SHAs: .github/workflows/devsecops.yml. You may edit this file, but only to pin the actions to commit SHAs.
 - S4 Container runs as root: Dockerfile:28
 - S2 is already fixed and S3 is a false positive, so leave them alone.
 

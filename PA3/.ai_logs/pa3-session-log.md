@@ -55,3 +55,7 @@
 ## PA3-05 · 2026-11-30 · Own service context (3.4.a)
 **Student prompt (verbatim):** the 3.4.a service context (paths and build, domain definitions, mock-data gap, findings M1–M8/S1/S4 with locations, threats T1–T3), recorded word for word in `PA3/prompt-architecture.md` §3.4.a, followed by "if something needs removal/fixing/condensing let me know".
 **Agent review:** accurate against the triage report and the domain definitions, and no condensing needed. One conflict flagged: S1's fix is in the root workflow file, outside the O1 output folder.
+**Student prompt (verbatim, S1 fix and order reason):**
+> - S1 GitHub Actions pinned to version tags instead of commit SHAs: .github/workflows/devsecops.yml. You may edit this file, but only to pin the actions to commit SHAs.
+>
+> I chose Together because the security fixes and their tests depend on each other, so writing them side by side lets the agent check each fix right away without adding an extra step to the run.
