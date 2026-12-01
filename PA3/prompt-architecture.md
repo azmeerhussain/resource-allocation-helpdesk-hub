@@ -29,7 +29,7 @@
 | Engine / provider | Anthropic (Claude Pro subscription) |
 | Model string | `claude-opus-5-5` (Claude Opus 5.5, as shown in the Claude Code banner) |
 | Operational mode | Autonomous, **auto mode on** (Claude Code permission mode), running in a GitHub Codespace (Ubuntu dev container with Java, Maven and Docker). The student pasted one message (3.1 + 3.2 + 3.3 + 3.4.a) and typed nothing else until the agent stopped. |
-| Hyperparameters changed from PA1 Agent_environment.md | None (temperature etc. are not user-configurable). The **environment** changed: PA1 documented the cloud Claude session; the PA3 measured runs use the Claude Code CLI in a Codespace so the agent can run Maven and Docker. |
+| Hyperparameters changed from PA1 Agent_environment.md | Reasoning effort **medium** (Claude Code `/effort` default) for every measured run; temperature etc. are not user-configurable. The **environment** changed: PA1 documented the cloud Claude session; the PA3 measured runs use the Claude Code CLI in a Codespace so the agent can run Maven and Docker. |
 
 ### 1.2 Test/Production Generation Order
 
