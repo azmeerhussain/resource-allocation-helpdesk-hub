@@ -29,6 +29,7 @@ Exact prompts typed by the student (verbatim, typos kept):
 |---|---|
 | PA1: spec, agent environment, DevSecOps pipeline | Repository root (as submitted under tag `project-assignment-1`) |
 | PA2: naive baseline, SAST triage, security analysis | [`PA2/`](PA2/README.md) |
+| PA3: secure codebase (JWT auth, roles, row-level checks, encryption, hardening) | [`PA3/`](PA3/README.md) |
 
 ## PA1 deliverables
 
