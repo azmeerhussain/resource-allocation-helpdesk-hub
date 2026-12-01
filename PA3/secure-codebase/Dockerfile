@@ -20,6 +20,8 @@ RUN mvn -B -q package -DskipTests
 
 # ---------- Stage 2: runtime ----------
 FROM eclipse-temurin:21-jre-alpine AS runtime
+# PA3 post-measured hardening (AI): pull patched Alpine packages (libexpat, zlib CVEs reported by Trivy)
+RUN apk upgrade --no-cache
 # S4 (CWE-250): run as an unprivileged user, never as root
 RUN addgroup -S app && adduser -S -G app -H -s /sbin/nologin app
 WORKDIR /app
