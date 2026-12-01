@@ -101,3 +101,7 @@
 - **Did not sign off the other 60 files as human-reviewed**, because that would misstate the human verification trail. Their headers now say they were *not reviewed line by line by the student* and were verified by CI run 46583356581 (84/84 tests, smoke 41/41) (`AI:` commit).
 - Triage: the student adopted the agent's assessment that SonarQube `java:S4502` (CSRF disabled, `SecurityConfig.java:75`) is a **false positive** for a stateless bearer-token API with no cookie-based authentication.
 - Created `security_remediation_journal.md` from the template (header and telemetry links only; sections 1–2 are left for the student) and the telemetry indexes `phase3_trackA.md` / `phase3_trackB.md`.
+
+## PA3-13 · 2026-12-01 · Student manual re-tests and cross-service analysis skeleton
+**Student action:** ran `bash manual-retest.sh` (agent-written script, after a multi-line paste was folded by the terminal). All 9 checks passed. Screenshot saved to `PA3/evidence/`.
+**Agent output:** `PA3/cross_service_remediation_analysis.md` from the template, with Sections 1–3 (facts and results tables) compiled from the transcripts, scans, CI runs and re-tests. Peer rows are explicitly marked as agent-reported and not independently re-tested. Sections 4–5 are left for the student.
