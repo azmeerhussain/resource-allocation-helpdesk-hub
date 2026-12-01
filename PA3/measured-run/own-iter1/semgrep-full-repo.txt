@@ -1,0 +1,4 @@
+SEMGREP FINDINGS: 2
+F01 | ERROR | yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell | .github/workflows/devsecops.yml:271 | CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') | A `run:` step pipes the output of `curl` or `wget` directly into a shell interpreter. This is the "curl | bash" install pattern — if the remote server is compro
+F02 | ERROR | dockerfile.security.missing-user-entrypoint.missing-user-entrypoint | PA2/functional-codebase/Dockerfile:28 | CWE-269: Improper Privilege Management | By not specifying a USER, a program in the container may run as 'root'. This is a security hazard. If an attacker can control a process running as root, they ma
+SEMGREP ERRORS: 1 (see semgrep.json)
