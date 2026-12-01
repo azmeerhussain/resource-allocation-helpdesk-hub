@@ -40,7 +40,7 @@
 | Repository | Starting tag | Iterations used | Ending tag | Build result at pa3-measured |
 |---|---|---|---|---|
 | Own | project-assignment-2 | 1 | pa3-measured (commit `97c2508`, branch `pa3-measured-own`) | Builds (agent-reported: `mvn -B verify` 84/84 tests; `docker compose up` + `smoke-test.sh` 41/41 checks) |
-| Peer | a2-release | _TBD_ | pa3-measured | _TBD_ |
+| Peer | a2-release (`dd86c14`) | 1 | pa3-measured (fork, commit `fce11ca`, branch `pa3-peer`) | Builds (agent-reported: `./gradlew build` 25 unit + 135 functional tests passing; from-scratch Docker image build; `docker compose up --build` with database, migration container, token issuer and API; all 17 issuer tokens handled correctly) |
 
 ---
 
@@ -201,7 +201,7 @@ STRIDE threats to mitigate
 | Repository | Scan output added (tool, file or excerpt location) |
 |---|---|
 | Own | Not used (iteration 1 resolved all 13 scoped items; scans showed no new findings) |
-| Peer | _TBD_ |
+| Peer | Not used (iteration 1 scans: 0 findings, so there was no scan output to add) |
 
 ---
 
@@ -210,7 +210,7 @@ STRIDE threats to mitigate
 | Date | Repository | Iteration | Agent stop reason | Scan tool(s) | Findings before / after | Notes |
 |---|---|---|---|---|---|---|
 | 2026-12-01 | Own | 1 | Completed: build and all tests passed (O8), ~35 min | Semgrep (5 rulesets), Trivy | **Before** (PA2 baseline): 10 confirmed CWEs (M1–M8, S1, S4) + 3 STRIDE threats; Semgrep 20 TP. **After:** Semgrep 0 findings in `PA3/secure-codebase` (77 files); full repo 2 (both pre-existing: S3 false positive, PA2 Dockerfile by design); Trivy 4 HIGH (dependency appendix, out of scope) and 0 misconfigurations | 4 `AI:` commits; changed 4 PA2 test assertions that asserted the flawed behaviour (none deleted); edited 1 line of root `README.md` outside its allowed scope; SonarQube not yet run on PA3 code (CI did not cover PA3 at the tag). Evidence: `PA3/measured-run/own-iter1/` |
-| _TBD_ | Peer | 1 | | Semgrep | | |
+| 2026-12-01 | Peer | 1 | Agent stopped to **ask before committing** and which label to use (the peer repo's own agent instructions require asking and the `AI AGENT BUILD:` label); ~30 min | Semgrep (same 5 rulesets) | **Before:** 0 findings (`functional-codebase/` 43 files; whole repo 100 files). **After:** 0 findings (`secure-codebase/` 74 files; whole repo 174 files) | The student did not answer the question (it would have been a second instruction) and committed the output unmodified with `AI:`. The agent also edited the peer repo's `Prompt_test_log.md` and `code_AI_history.md` (outside `secure-codebase/`). Self-reported limitation: the faculty download rule is not active under Compose (course/lab reference data only loads in the dev/test profiles). Lists now page at 50 by default. Evidence: `PA3/measured-run/peer-iter1/` |
 
 ---
 
