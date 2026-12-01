@@ -11,4 +11,5 @@
 | cross_service_remediation_analysis.md | [`cross_service_remediation_analysis.md`](cross_service_remediation_analysis.md) | ✅ |
 | security_remediation_journal.md | [`.ai_logs/security_remediation_journal.md`](.ai_logs/security_remediation_journal.md) | ✅ |
 | Student manual re-tests (9 negative tests) | [`evidence/`](evidence/README.md) | ✅ all expected |
+| Final pipeline execution log | [`pipeline-logs/pa3-run-46586140304-final.txt`](pipeline-logs/pa3-run-46586140304-final.txt) | ✅ all jobs green |
 | AI logs | [`.ai_logs/pa3-session-log.md`](.ai_logs/pa3-session-log.md) (planning + post-measured), [`.ai_logs/measured-run-own-agent-log.md`](.ai_logs/measured-run-own-agent-log.md) (measured-run agent's own log) | ✅ |
