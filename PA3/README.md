@@ -1,9 +1,13 @@
-# Project Assignment 3: Secure Codebase
+# Project Assignment 3: Secure-by-Design Flip & Cryptographic API Integration
 
-> **AI Usage Log:** index written by the Claude agent (`claude-opus-5-5`), 100% AI. AI history: [`.ai_logs/pa3-session-log.md`](.ai_logs/pa3-session-log.md).
+> **AI Usage Log:** index written by the Claude agent (`claude-opus-5-5`), 100% AI. AI history: [`.ai_logs/`](.ai_logs/).
 
 | Deliverable | Location | Status |
 |---|---|---|
-| secure-codebase/ (hardened copy of PA2/functional-codebase) | [`secure-codebase/`](secure-codebase/README.md) | ✅ `mvn -B verify`: 84/84 tests; `docker compose up` + `smoke-test.sh` pass |
-| Constraint → code map (C1–C9), findings M1–M8 / S1 / S4, threats T1–T3 | [`secure-codebase/README.md`](secure-codebase/README.md#where-each-constraint-is-enforced) | ✅ |
-| AI session log (verbatim prompt) | [`.ai_logs/`](.ai_logs/pa3-session-log.md) | ✅ |
+| prompt-architecture.md (template; prompt content by the student) | [`prompt-architecture.md`](prompt-architecture.md) | 🟡 metadata block + §5 to finish |
+| secure-codebase/ (hardened copy of `PA2/functional-codebase`) | [`secure-codebase/`](secure-codebase/README.md) | ✅ CI: 84/84 tests, Compose stack + smoke test 41/41, SonarQube gate OK |
+| JWT / authorization reference (file paths + line ranges) | [`secure-codebase/README.md`](secure-codebase/README.md#jwt-and-authorization-reference-file-paths-and-line-ranges) | ✅ |
+| Measured runs (own + peer): exact prompts, transcripts, scans | [`measured-run-prompt-own.txt`](measured-run-prompt-own.txt), [`measured-run-prompt-peer.txt`](measured-run-prompt-peer.txt), [`measured-run/`](measured-run/) | ✅ own `pa3-measured` → `97c2508`; peer fork `azmeerhussain/projectportal` `pa3-measured` → `fce11ca` |
+| cross_service_remediation_analysis.md | `cross_service_remediation_analysis.md` | ⏳ |
+| security_remediation_journal.md | `.ai_logs/security_remediation_journal.md` | ⏳ (template needed) |
+| AI logs | [`.ai_logs/pa3-session-log.md`](.ai_logs/pa3-session-log.md) (planning + post-measured), [`.ai_logs/measured-run-own-agent-log.md`](.ai_logs/measured-run-own-agent-log.md) (measured-run agent's own log) | ✅ |

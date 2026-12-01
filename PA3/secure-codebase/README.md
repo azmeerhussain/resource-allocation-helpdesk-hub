@@ -58,6 +58,40 @@ Mock users (subs linked in [`mock-data/academic-units.json`](src/main/resources/
 | **C8** | Validate every write endpoint; reject unknown fields | `web/dto/*Request.java` (Bean Validation bounds, lengths, patterns, enums), `@Valid`/`@Validated` in the controllers, `AssetService.checkStockBounds`. `application.yml` `fail-on-unknown-properties: true`. `ApiExceptionHandler` returns 400 |
 | **C9** | Every finding and threat fixed | see the table below |
 
+## JWT and authorization reference (file paths and line ranges)
+
+*Added after `pa3-measured` (post-measured hardening, AI). Line ranges are for the code on `main` at the PA3 release; paths are relative to `PA3/secure-codebase/`.*
+
+### Asymmetric token verification (C1, C2)
+
+| What | File | Lines |
+|---|---|---|
+| `JwtDecoder` bean (wires the trusted key source into the decoder) | `src/main/java/edu/bu/cs763/helpdesk/security/JwtDecoderConfig.java` | 72–75 |
+| `buildDecoder`: validators for `exp` (required), `nbf`, `iss`, `aud` (string or list), ≤ 60 s clock skew | `src/main/java/edu/bu/cs763/helpdesk/security/JwtDecoderConfig.java` | 78–99 |
+| `keySource`: key only from the environment (`JWT_JWK_SET_URI` or `JWT_PUBLIC_KEY`); refuses to start with neither or both | `src/main/java/edu/bu/cs763/helpdesk/security/JwtDecoderConfig.java` | 102–122 |
+| `required(...)`: helper that makes a claim mandatory | `src/main/java/edu/bu/cs763/helpdesk/security/JwtDecoderConfig.java` | 147–150 |
+| `StrictKeySelector`: **RS256-only allowlist** (rejects `none`, HS256, PS256 …), ignores `jku`/`jwk`/`x5u`/`x5c` headers, requires a known `kid` | `src/main/java/edu/bu/cs763/helpdesk/security/JwtDecoderConfig.java` | 162–195 |
+| Security filter chain: OAuth2 resource server, `GET /actuator/health` the only public route, URL role table, `anyRequest().denyAll()`, JSON 401/403 handlers | `src/main/java/edu/bu/cs763/helpdesk/security/SecurityConfig.java` | 64–103 (role table 80–94) |
+| `roles` claim → Spring authorities (identity = `sub`, roles only from the token) | `src/main/java/edu/bu/cs763/helpdesk/security/RolesClaimConverter.java` | 34–46 |
+
+### Row-level and role authorization (C3, C4, C5)
+
+| What | File | Lines |
+|---|---|---|
+| `canSee`: admin, or the ticket's `requesterSub` equals the caller's `sub` | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 400–402 |
+| `lockVisible`: locks the ticket row (`SELECT … FOR UPDATE`) and returns **404** unless `canSee` | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 405–407 |
+| `create`: owner (`requesterSub`) taken from the token, never the body | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 111–134 |
+| `search`: non-admins only get their own tickets (predicate at 142–143) | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 136–164 |
+| `details`: single-ticket read, 404 unless `canSee` (line 168) | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 166–184 |
+| `update`: owner may edit only while PENDING; status changes go to `transition` | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 186–230 |
+| `transition`: admin only (line 233), never on the admin's own ticket; releases reservations on reject (M5) | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 232–270 |
+| `delete`: owner only, PENDING only, via `lockVisible` | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 284–297 |
+| `allocate`: admin only (line 305), row locks on assets (M3) | `src/main/java/edu/bu/cs763/helpdesk/service/TicketService.java` | 299–397 |
+| `visibleActive`: allocation listing limited to the caller's courses/labs from the mock directory (admin sees all) | `src/main/java/edu/bu/cs763/helpdesk/service/AllocationService.java` | 93–119 (used by `activeFor`, 66–91) |
+| `mayDecrypt` / `issuedToken`: license key decrypted only for admin or the allocation's requester (sensitive field, C6) | `src/main/java/edu/bu/cs763/helpdesk/service/ResponseMapper.java` | 55–61 |
+| AES-256-GCM `encrypt` / `decrypt` (unique nonce per value, column bound as AAD) | `src/main/java/edu/bu/cs763/helpdesk/crypto/FieldEncryptor.java` | 70–110 |
+| Per-endpoint role checks (`@PreAuthorize`) | `src/main/java/edu/bu/cs763/helpdesk/web/AssetController.java` / `src/main/java/edu/bu/cs763/helpdesk/web/TicketController.java` | 77–133 / 73–117 |
+
 ## Findings and threats
 
 | ID | Fix | Where |
