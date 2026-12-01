@@ -4,8 +4,8 @@
 - **Assigned Domain Module:** Domain 2: Resource Allocation & Help Desk Hub
 - **Core Technology Stack:** Java 21 / Spring Boot 3.3 / Spring Data JPA / PostgreSQL 16 / Maven / Docker Compose
 - **Own Repository URL:** https://github.com/azmeerhussain/resource-allocation-helpdesk-hub
-- **Peer Repository URL (your fork or copy, where pa3-measured is tagged):** _TBD (fork of https://github.com/arshdeepdhillon/projectportal)_
-- **Peer Domain Module and Stack:** Domain 1: Project Artifact & Repository Indexer, Java / Spring Boot / Gradle
+- **Peer Repository URL (your fork or copy, where pa3-measured is tagged):** https://github.com/azmeerhussain/projectportal (fork of https://github.com/arshdeepdhillon/projectportal; peer: Arshdeep Dhillon)
+- **Peer Domain Module and Stack:** Domain 1: Project Artifact & Repository Indexer, Java 17 / Spring Boot 3.3 / Gradle / PostgreSQL 16 (Flyway)
 
 *Use these headings and metadata fields as given. The prompt content in Section 3 is your own.*
 
@@ -168,7 +168,32 @@ STRIDE threats to mitigate
 #### 3.4.b Peer repository
 
 ```
-[STUDENT SERVICE-CONTEXT TEXT HERE]
+3.4b Service context (Arshdeep's repo, Domain 1: Project Artifact & Repository Indexer)
+
+Paths and build
+- Starting code: functional-codebase/. Output: secure-codebase/.
+- Stack: Java 17, Spring Boot, Gradle, PostgreSQL 16 with Flyway, Docker Compose (database and artifact-indexer). Build and test with ./gradlew build.
+- Token issuer: https://github.com/schin8/cs763-mock-token-issuer (release v1.0.0). Add it as a token-issuer service in Docker Compose.
+- Public endpoints: none. There's no health check, so every endpoint needs a valid token.
+
+Domain definitions
+- Primary resource: the project at /api/v1/projects/{project_id}, including its artifacts at /api/v1/projects/{project_id}/artifacts/**.
+- Roles: admin and faculty_instructor, taken from the token's roles claim.
+- Any logged-in user can read project profiles and artifact metadata, and use the search endpoint.
+- When a project is created, add the creator's sub as a project member. Never take the owner or creator from the request body.
+- Only project members or admin can update or delete a project, or add, update or delete its artifacts.
+- Only project members, admin, or a faculty_instructor linked to the project's course or lab can download manuscript files (a single file or the ZIP download).
+- Only admin can call POST /api/v1/projects/purge.
+- Sensitive field: the manuscript file content (the bytes uploaded to /api/v1/projects/{project_id}/artifacts/manuscripts/{artifact_id}/file). Encrypt it before saving and only decrypt it for an allowed download. Work out the file's integrity hash on the original bytes before encrypting. Metadata search stays the same.
+- Mock data: functional-codebase/src/main/resources/fixtures/academic-units.json lists courses and labs. If it doesn't link token subs to courses and labs, add a mapping from each sub to the courses and labs they're linked to (for example, alice teaches a course) so the download rule works.
+
+Findings to fix
+- My Semgrep scan of his PA2 tag found 0 findings, so there are no scanner CWEs to list. Apply every security constraint (C1–C8) to this service.
+
+STRIDE threats to mitigate
+- T1 No paging or rate limits (CWE-770): one user could flood the API and slow it down or crash it for everyone.
+- T2 Log injection (CWE-117): user input goes into the logs as-is, so someone could add fake log lines.
+- T3 The app connects as the database owner (CWE-250): if someone got SQL running through the app, they'd have full control of the database.
 ```
 
 ### 3.5 Iteration 2 Input (if used)
