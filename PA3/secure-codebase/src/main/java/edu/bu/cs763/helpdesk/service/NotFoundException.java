@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C5/M7: fixed message, also used to hide records the caller may not see)
  * Human Modifications: None
  * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
- *                      Human review: pending (PA3)
+ *                      Human review: not reviewed line by line by the student (not a core auth/authorization/encryption file); verified by CI run 46583356581 (mvn -B verify 84/84, Compose smoke test 41/41)
  * Confidence         : Medium
  * ======================================================================================
  */

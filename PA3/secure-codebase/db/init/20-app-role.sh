@@ -8,7 +8,7 @@
 # AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: T3: least-privileged application database role; append-only audit table)
 # Human Modifications: None
 # Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
-#                      Human review: pending (PA3)
+#                      Human review: not reviewed line by line by the student (not a core auth/authorization/encryption file); verified by CI run 46583356581 (mvn -B verify 84/84, Compose smoke test 41/41)
 # Confidence         : Medium
 # ======================================================================================
 # T3 (CWE-250): create the least-privileged role the application connects as. Runs once, as the database owner,

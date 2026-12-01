@@ -8,7 +8,7 @@
  * AI Contribution    : 100% AI generated / 0% human refactored (new in PA3: T1/T2: rate limit and log sanitiser)
  * Human Modifications: None
  * Verification       : Executed by mvn -B verify (all tests pass); see PA3/secure-codebase/README.md for the test list
- *                      Human review: pending (PA3)
+ *                      Human review: not reviewed line by line by the student (not a core auth/authorization/encryption file); verified by CI run 46583356581 (mvn -B verify 84/84, Compose smoke test 41/41)
  * Confidence         : Medium
  * ======================================================================================
  */
