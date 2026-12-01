@@ -218,4 +218,8 @@ STRIDE threats to mitigate
 
 | Commit tag | Change | Reason |
 |---|---|---|
-| _TBD_ | | |
+| `AI:` (`2b575f6`) | Merged `pa3-measured-own` into `main`; the measured-run agent's own log kept as `.ai_logs/measured-run-own-agent-log.md` | Bring the measured result into the release branch without losing either log |
+| `AI:` | CI jobs `pa3-build-test` and `pa3-docker` (Compose with a throwaway `.env`, smoke test, Trivy); SonarQube pointed at `PA3/secure-codebase`; all new steps use SHA-pinned actions | The measured run was not allowed to touch CI beyond SHA pinning, so the PA3 code had no pipeline coverage. CI now independently confirms 84/84 tests and 41/41 smoke checks |
+| `AI:` | Spring Boot 3.3.5 → 3.5.15, pgjdbc → 42.7.12, `apk upgrade` in the runtime image | Trivy: cleared all `pom.xml` findings and all OS-package findings; jar-library findings 96 → 21 (dependency appendix / SR-16) |
+| `AI:` (`b41c6ac`) | Added the "JWT and authorization reference" section (file paths + line ranges) to `secure-codebase/README.md`; PA3 index | Required by the PA3 brief; the measured-run README named files and methods but gave no line ranges |
+| `HUMAN:` | _Student review sign-off in file headers (pending)_ | Human verification of the auth, authorization, encryption and fix code |
