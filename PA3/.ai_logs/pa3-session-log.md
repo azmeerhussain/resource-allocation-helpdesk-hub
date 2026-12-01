@@ -46,3 +46,8 @@
 **Agent review:** service-neutral and covers all 5 minimum requirements. Gaps raised: (1) no role/permission rule, so admin-only actions could stay open (M2); (2) no rule for missing or invalid tokens (401) or which endpoints are public; (3) "403 or 404 consistently" leaves the choice to the agent; (4) key handling should say never commit, pass via Compose, and fail fast. Suggested labelling the bullets so the template's mapping table can reference them.
 
 **Student prompt (verbatim, final, C1–C9):** recorded word for word in `PA3/prompt-architecture.md` §3.2. The agent filled the §3.2 requirement-to-line mapping table from the student's labels.
+
+## PA3-04 · 2026-11-30 · Output and verification prompt (3.3)
+**Student prompt (verbatim, draft 1):** O1–O9.
+**Agent review:** two lines could cost a measured iteration. O8 ("stop if a fix would change API behaviour") could make the agent stop early, since 400/401/404 responses are behaviour changes by design. O3 ("generate them when the tests run") would make Java tests depend on the Python issuer. Also suggested putting the issuer source (v1.0.0) and exact folders in 3.4.
+**Student prompt (verbatim, final O1–O9):** recorded word for word in `PA3/prompt-architecture.md` §3.3. Test/production order confirmed by the student: **Together**.

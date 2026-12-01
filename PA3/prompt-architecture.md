@@ -33,7 +33,7 @@
 
 ### 1.2 Test/Production Generation Order
 
-**Order used:** _TBD_ · **Brief reason:** _TBD_
+**Order used:** Together · **Brief reason:** _TBD (student)_
 
 ### 1.3 Iteration Count (measured run, maximum 2 per repository)
 
@@ -111,7 +111,16 @@ C9 Fix every finding and mitigate every threat listed in the service context.
 ### 3.3 Output and Verification Constraints
 
 ```
-[STUDENT PROMPT TEXT HERE]
+3.3 Output and verification
+O1 Work in a new secure-codebase folder copied from the PA2 code, and leave the PA2 folder untouched. The exact paths are in the service context.
+O2 Keep the PA2 API integration tests passing, updated to send valid tokens. Don't weaken or delete tests to make them pass.
+O3 Add tests for the mock issuer's negative-token cases (expired, wrong audience, alg none, HS256 confusion, unknown key ID, malicious jku and so on). Either use the mock issuer's tokens, or create equivalent tokens with the same case names in the test code using a test-only key pair. Don't commit any generated tokens or private keys.
+O4 Add a test where a different user's token is refused when it tries to access someone else's record.
+O5 Add a test showing the sensitive field is stored encrypted in the database and returned decrypted to a caller who is allowed to see it.
+O6 It must build and start with Docker Compose, including the token-issuer service.
+O7 Every file keeps the AI-contribution header format, every commit uses the AI: label, and no secrets are committed.
+O8 Security responses (400, 401, 403, 404) are expected and are not a change in API behaviour. Stop only when the build and all the tests pass, when you can't make progress, or when a fix would change a route or the request or response format for an authorized caller. In those last two cases, tell me what's blocking you.
+O9 When you're done, give me a short summary of what you changed and where each constraint (C1–C9) is enforced.
 ```
 
 ### 3.4 Service-Context Section (the only labeled section that changes per repository)
