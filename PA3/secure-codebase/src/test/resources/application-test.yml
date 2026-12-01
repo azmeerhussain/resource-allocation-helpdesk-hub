@@ -1,0 +1,34 @@
+# ======================================================================================
+# Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+# Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
+# Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+#                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+#                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+# AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: test profile layered over the production config (was application.yml))
+# Human Modifications: None
+# Verification       : Executed by mvn -B verify (all tests pass); see PA3/secure-codebase/README.md for the test list
+#                      Human review: pending (PA3)
+# Confidence         : Medium
+# ======================================================================================
+# Test profile, layered over src/main/resources/application.yml (so tests run with the production security
+# settings: unknown-field rejection, JWT rules, log pattern). Activated by @ActiveProfiles("test").
+spring:
+  datasource:
+    # LOCK_TIMEOUT so the concurrency test waits for the row lock instead of failing at once
+    url: jdbc:h2:mem:helpdesk;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      mode: always
+
+helpdesk:
+  seed: false
+  overdue-check-ms: 3600000
+  # The JWT public key and the AES key are NOT configured here: ApiTestSupport generates a fresh test-only RSA key
+  # pair and AES key in memory for every test run (nothing secret is committed, O3/O7).
+  rate-limit:
+    requests-per-minute: 100000
