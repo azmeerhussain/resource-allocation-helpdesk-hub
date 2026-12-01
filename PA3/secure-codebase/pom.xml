@@ -21,7 +21,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.12</version>
+        <version>3.5.15</version>
         <relativePath/>
     </parent>
 
@@ -32,7 +32,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <!-- PA3 post-measured hardening (AI): Spring Boot 3.3.5 -> 3.5.12 (CVE-2026-22733 + transitive library CVEs) and
+        <!-- PA3 post-measured hardening (AI): Spring Boot 3.3.5 -> 3.5.15 (CVE-2026-22733 + transitive library CVEs incl. Tomcat, Spring Framework) and
              pgjdbc 42.7.4 -> 42.7.12 (CVE-2025-49146, CVE-2026-42198, CVE-2026-54291) -->
         <postgresql.version>42.7.12</postgresql.version>
         <sonar.organization>azmeerhussain</sonar.organization>
