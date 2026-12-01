@@ -1,0 +1,41 @@
+# PA3 AI Session Log (planning and post-measured work)
+
+> **AI Usage Log:** Kept by the Claude agent (`claude-opus-5-5`, Claude Code-based agentic session in the Claude app; this is **not** the measured-run agent session). Student prompts are **verbatim**. Session link (owner access): https://claude.ai/code/session_01VYTSL9tbQAUzzMVpp9wZR6
+
+---
+
+## PA3-00 · 2026-11-30 · Read the PA3 brief and plan
+**Student prompt (verbatim):**
+> Time for PA3. I have the updated instructions along with an updated readme in the folder. go through everything once and lets put together a plan to finish all deliveribles for PA3
+
+**Agent output:** Read the updated `CS763_ProjectDescription.docx` and `ReadMe.txt` (peer pairs, fork instructions, new journal template). The 4 Drive templates were inaccessible from the student's Gmail account. Gave an 8-step plan, recommending that the measured runs happen in a **fresh** agent session (Claude Code in a GitHub Codespace) so this planning session's context doesn't bias the measurement.
+
+## PA3-01 · 2026-11-30 · Templates, peer repo, domain definitions
+**Student prompt (verbatim):**
+> https://github.com/arshdeepdhillon/projectportal/releases/tag/a2-release
+>
+> thats the github and the 4 files are in the folder but i could only download them as pdfs
+
+**Agent output:** Read the PDFs (prompt-architecture template, cross-service analysis template, PA3 domain security definitions, and the *old* conceptual journal template; the new `security_remediation_journal` is still needed). Checked the peer's `a2-release` structure only (Java / Spring Boot / Gradle, Dockerfile present). **The peer's `security-analysis.md` was not opened.** Read the mock token issuer v1.0.0 README (issuer `http://localhost:9000`, audience `cs763-api`, RS256, 17 negative-test tokens). Gave a checklist of **what** the prompts must cover; the prompt wording is left to the student.
+
+## PA3-02 · 2026-11-30 · Role prompt and STRIDE threats
+**Student prompt (verbatim):**
+> ```
+> 3.1 Role
+> You're a security engineer hardening an existing codebase. Fix the security flaws without adding any new features, and keep the API routes and behaviour the same.
+> ```
+> STRIDE threats to mitigate: T1 no paging or rate limits (CWE-770), T2 no HTTPS (CWE-319), T3 the app connects as the DB superuser (CWE-250).
+>
+> thats my prompt for 3.1 and those are my 3 threats? look good?
+
+**Agent feedback:** 3.1 is service-neutral (good for the peer run). T2 (no HTTPS) is valid but the riskiest for a measured run (keystore and certificate handling could introduce new issues, and every test would need https), so log injection (CWE-117) was offered as a lower-risk swap. A one-line rationale per threat is required by the template.
+
+**Student prompt (verbatim):**
+> T1 – No paging or rate limits (CWE-770): One user could flood the API with requests and slow it down or crash it for everyone.
+> T2 – Log injection (CWE-117): Someone could put fake lines into the logs through user input, which would hide what they did or make the logs untrustworthy.
+> T3 – App connects as the database superuser (CWE-250): If someone got SQL running through the app, they'd have full control of the whole database.
+> STRIDE threats to mitigate: T1 no paging or rate limits (CWE-770), T2 log injection (CWE-117), T3 the app connects as the DB superuser (CWE-250).
+>
+> heres the updated list
+
+**Agent output:** Created `PA3/prompt-architecture.md` from the template. Copied in 3.1 and the T1–T3 rationales verbatim, prefilled 2.1 (the 10 confirmed findings) from `PA2/sast-triage-report.md`, and left everything else as TBD. Semgrep registry rules are blocked from the agent sandbox (`semgrep.dev` 403), so the peer Semgrep scan moves to the Codespace.
