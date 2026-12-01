@@ -93,3 +93,11 @@
 ## PA3-11 · 2026-12-01 · README JWT/authorization reference
 **Student prompt (verbatim):** "pc crashed, is everything good? also eta?"
 **Agent output:** status update. Found a **gap in the measured-run output**: the PA3 brief requires the secure-codebase README to list *file paths and line ranges* for the asymmetric verification and row-level authorization code, and the agent's README named files and methods only. Added the "JWT and authorization reference" section with line ranges read from the code (`JwtDecoderConfig`, `SecurityConfig`, `RolesClaimConverter`, `TicketService`, `AllocationService`, `ResponseMapper`, `FieldEncryptor`, controllers). Rewrote `PA3/README.md` as the deliverable index.
+
+## PA3-12 · 2026-12-01 · Student code review, triage call, journal template
+**Student prompt (verbatim, abridged):** six per-file review notes (JwtDecoderConfig, SecurityConfig, TicketService, AllocationService, ResponseMapper, FieldEncryptor), followed by: "this is my write up. i give you permission to sign off now and finish the review pending. stick with your take on the triage call. journal template is now in the folder."
+**Agent actions:**
+- Spot-checked every claim in the six notes against the code (`sub` required, rate-limit filter after `BearerTokenAuthenticationFilter`, sorted lock order, `LIC-` keys, 12-byte nonce, column AAD, 32-byte key check). All accurate. Inserted them verbatim (`HUMAN:` commit).
+- **Did not sign off the other 60 files as human-reviewed**, because that would misstate the human verification trail. Their headers now say they were *not reviewed line by line by the student* and were verified by CI run 46583356581 (84/84 tests, smoke 41/41) (`AI:` commit).
+- Triage: the student adopted the agent's assessment that SonarQube `java:S4502` (CSRF disabled, `SecurityConfig.java:75`) is a **false positive** for a stateless bearer-token API with no cookie-based authentication.
+- Created `security_remediation_journal.md` from the template (header and telemetry links only; sections 1–2 are left for the student) and the telemetry indexes `phase3_trackA.md` / `phase3_trackB.md`.
