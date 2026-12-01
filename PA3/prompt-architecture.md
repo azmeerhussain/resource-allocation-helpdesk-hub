@@ -128,7 +128,41 @@ O9 When you're done, give me a short summary of what you changed and where each 
 #### 3.4.a Own repository
 
 ```
-[STUDENT SERVICE-CONTEXT TEXT HERE]
+3.4a Service context (my repo, Domain 2: Resource Allocation & Help Desk Hub)
+
+Paths and build
+- Starting code: PA2/functional-codebase. Output: PA3/secure-codebase.
+- Stack: Java 21, Spring Boot 3.3, Maven, PostgreSQL 16, Docker Compose. Build and test with mvn -B verify.
+- Token issuer: https://github.com/schin8/cs763-mock-token-issuer (release v1.0.0). Add it as a token-issuer service in Docker Compose.
+- Health check (the only public endpoint): /actuator/health
+
+Domain definitions
+- Primary resource: the help desk ticket at /api/v1/assets/tickets/{ticket_id}, and the allocations it produces.
+- Roles: faculty_instructor (course instructors and lab faculty advisors) and admin (administrator and IT director).
+- Any logged-in user can read and search the asset catalog.
+- A faculty_instructor creates tickets and only sees their own, tracked by a stored requester_sub. They can only update or delete their own ticket while it's PENDING.
+- A faculty_instructor only sees allocations for courses or labs they're linked to in the mock data.
+- Only admin can approve or reject a ticket, run /allocate, create, update or delete assets, and process returns.
+- Sensitive field: the software license key value, on both the asset and the allocation. Only decrypt it for admin and for the requester of that allocation. Keys still in the pool are only shown to admin. Asset search doesn't need to search the key.
+- Mock data gap: mock-data/academic-units.json lists courses and labs with placeholder instructor names, not token subs. Add a mapping from each sub to the courses and labs they teach (for example, alice teaches CS763-F26) so the allocation rule works.
+
+Findings to fix (full details in PA2/sast-triage-report.md, section 2.1)
+- M1 Negative quantity or voucher amount increases stock or balance: TicketService.java:268–281
+- M2 No authentication or roles, so anyone can approve (including their own ticket), allocate, edit or delete: AssetController.java, TicketController.java, pom.xml
+- M3 allocate() checks stock and then deducts it with no lock: TicketService.java:249, 277–281
+- M4 License keys returned in responses and written to logs, and every allocation gets the same key: AllocationService.java:67, TicketService.java:283, 295, AssetService.java:70
+- M5 Rejecting an approved ticket leaves its assets stuck as RESERVED: TicketService.java:213
+- M6 reviewedBy, allocatedBy and the audit actor are text the caller types in, and deleting a ticket wipes its history: TicketService.java:200, 301, TicketEventRepository
+- M7 Error messages send back internal IDs and stock or balance numbers: ApiExceptionHandler.java:43
+- M8 Hardcoded and default database passwords, and Postgres exposed on port 5432: docker-compose.yml:19, 21, 39, application.yml:19
+- S1 GitHub Actions pinned to version tags instead of commit SHAs: .github/workflows/devsecops.yml
+- S4 Container runs as root: Dockerfile:28
+- S2 is already fixed and S3 is a false positive, so leave them alone.
+
+STRIDE threats to mitigate
+- T1 No paging or rate limits (CWE-770): one user could flood the API and slow it down or crash it for everyone.
+- T2 Log injection (CWE-117): user input goes into the logs as-is, so someone could add fake log lines.
+- T3 The app connects as the database superuser (CWE-250): if someone got SQL running through the app, they'd have full control of the database.
 ```
 
 #### 3.4.b Peer repository

@@ -51,3 +51,7 @@
 **Student prompt (verbatim, draft 1):** O1–O9.
 **Agent review:** two lines could cost a measured iteration. O8 ("stop if a fix would change API behaviour") could make the agent stop early, since 400/401/404 responses are behaviour changes by design. O3 ("generate them when the tests run") would make Java tests depend on the Python issuer. Also suggested putting the issuer source (v1.0.0) and exact folders in 3.4.
 **Student prompt (verbatim, final O1–O9):** recorded word for word in `PA3/prompt-architecture.md` §3.3. Test/production order confirmed by the student: **Together**.
+
+## PA3-05 · 2026-11-30 · Own service context (3.4.a)
+**Student prompt (verbatim):** the 3.4.a service context (paths and build, domain definitions, mock-data gap, findings M1–M8/S1/S4 with locations, threats T1–T3), recorded word for word in `PA3/prompt-architecture.md` §3.4.a, followed by "if something needs removal/fixing/condensing let me know".
+**Agent review:** accurate against the triage report and the domain definitions, and no condensing needed. One conflict flagged: S1's fix is in the root workflow file, outside the O1 output folder.
