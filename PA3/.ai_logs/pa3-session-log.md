@@ -39,3 +39,10 @@
 > heres the updated list
 
 **Agent output:** Created `PA3/prompt-architecture.md` from the template. Copied in 3.1 and the T1–T3 rationales verbatim, prefilled 2.1 (the 10 confirmed findings) from `PA2/sast-triage-report.md`, and left everything else as TBD. Semgrep registry rules are blocked from the agent sandbox (`semgrep.dev` 403), so the peer Semgrep scan moves to the Codespace.
+
+## PA3-03 · 2026-11-30 · Security constraints prompt (3.2)
+**Student prompt (verbatim, draft 1):** a 6-bullet 3.2 (login/RS256, identity, row-level checks, encryption, validation, "fix every finding and mitigate every threat listed in the service context").
+
+**Agent review:** service-neutral and covers all 5 minimum requirements. Gaps raised: (1) no role/permission rule, so admin-only actions could stay open (M2); (2) no rule for missing or invalid tokens (401) or which endpoints are public; (3) "403 or 404 consistently" leaves the choice to the agent; (4) key handling should say never commit, pass via Compose, and fail fast. Suggested labelling the bullets so the template's mapping table can reference them.
+
+**Student prompt (verbatim, final, C1–C9):** recorded word for word in `PA3/prompt-architecture.md` §3.2. The agent filled the §3.2 requirement-to-line mapping table from the student's labels.

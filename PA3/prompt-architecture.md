@@ -87,16 +87,25 @@ You're a security engineer hardening an existing codebase. Fix the security flaw
 
 | Requirement | Prompt section / line that enforces it |
 |---|---|
-| (1) RS256 or ES256 verification with algorithm allowlist (reject "none" and HS256) | _TBD_ |
-| (2) exp, iss, and aud claim validation | _TBD_ |
-| (3) Row-level authorization on the primary resource | _TBD_ |
-| (4) Application-layer encryption of the sensitive field, key from environment variable, never committed | _TBD_ |
-| (5) Input validation on all write endpoints | _TBD_ |
-| Remediation of each CWE in 2.1 | _TBD_ |
-| Mitigation of each threat in 2.2 | _TBD_ |
+| (1) RS256 or ES256 verification with algorithm allowlist (reject "none" and HS256) | C1 |
+| (2) exp, iss, and aud claim validation | C1 (with C2 for the 401 response) |
+| (3) Row-level authorization on the primary resource | C5 (with C3 owner `sub` stored on create, C4 role rules) |
+| (4) Application-layer encryption of the sensitive field, key from environment variable, never committed | C6 (encryption), C7 (key handling) |
+| (5) Input validation on all write endpoints | C8 |
+| Remediation of each CWE in 2.1 | C9 (findings listed in 3.4.a). Also: M2/M6 → C1–C5; M4 → C6, C7; M1 → C8; M8 → C7 |
+| Mitigation of each threat in 2.2 | C9 (threats listed in 3.4.a) |
 
 ```
-[STUDENT PROMPT TEXT HERE]
+3.2 Security constraints (for each one, tell me where in the code it's enforced)
+C1 Login: Accept only RS256 tokens from the issuer http://localhost:9000 with the audience cs763-api, verified with the issuer's public key or JWKS URL from an environment variable. Reject none, HS256 and any other algorithm. Check exp, nbf, iss and aud (aud can be a list), with clock skew of 60 seconds or less. Never follow a jku header or trust an unknown key ID.
+C2 Missing or bad tokens: Return 401 for a missing, expired or invalid token. The only public endpoint is the health check.
+C3 Identity: The user is the token's sub and the roles come from its roles claim. Never take the owner from the request body. Store the owner's sub on each record when it's created.
+C4 Role checks: Enforce the role rules in the service context on every endpoint, and deny anything that isn't explicitly allowed.
+C5 Row-level checks: Check access on every read, update and delete of a single record. Lists only return rows the caller can see. Return 404 for records the caller can't access, so they don't learn the record exists, and note this in the README.
+C6 Encryption: Encrypt the sensitive field with AES-256-GCM and a unique nonce per value. Only decrypt for callers who are allowed to see it.
+C7 Key handling: Never commit the encryption key or the issuer's private key (the keys/ folder). Put only a placeholder in .env.example and git-ignore .env. Pass the key to the container through Docker Compose, and refuse to start if it's missing.
+C8 Input validation: Validate every write endpoint (bounds, lengths, allowed values) and reject unknown fields.
+C9 Fix every finding and mitigate every threat listed in the service context.
 ```
 
 ### 3.3 Output and Verification Constraints
