@@ -1,22 +1,26 @@
 /*
  * ======================================================================================
- * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+ * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
  * Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
- * Prompt Summary     : "build the Domain 2 service from ProjectPortalDomainServices.docx ... implement
- *                      all ... endpoints and the 5 functional requirements ... Java with Spring Boot and a
- *                      PostgreSQL database" (student prompt PA2-01, verbatim in PA2/.ai_logs/pa2-session-log.md)
- * AI Contribution    : 100% AI generated / 0% human refactored (naive PA2 baseline, no security by design)
+ * Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+ *                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+ *                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+ * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C5/M7: fixed message, also used to hide records the caller may not see)
  * Human Modifications: None
- * Verification       : API integration tests (AssetApiIntegrationTest, TicketApiIntegrationTest) + docker compose smoke test in CI
- *                      Human review: Azmeer Hussain, 2026-11-16 - reviewed usage, just passes the ID back, nothing wrong with it
+ * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
+ *                      Human review: pending (PA3)
  * Confidence         : Medium
  * ======================================================================================
  */
 package edu.bu.cs763.helpdesk.service;
 
+/**
+ * 404. Also thrown when a record exists but the caller may not see it (C5), so callers cannot tell the two
+ * cases apart. The message is fixed and never contains the requested ID (M7).
+ */
 public class NotFoundException extends RuntimeException {
 
-    public NotFoundException(String message) {
-        super(message);
+    public NotFoundException() {
+        super("Resource not found");
     }
 }

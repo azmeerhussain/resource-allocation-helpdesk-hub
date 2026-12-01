@@ -1,18 +1,27 @@
 /*
  * ======================================================================================
- * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+ * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
  * Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
- * Prompt Summary     : "build the Domain 2 service from ProjectPortalDomainServices.docx ... implement
- *                      all ... endpoints and the 5 functional requirements ... Java with Spring Boot and a
- *                      PostgreSQL database" (student prompt PA2-01, verbatim in PA2/.ai_logs/pa2-session-log.md)
- * AI Contribution    : 100% AI generated / 0% human refactored (naive PA2 baseline, no security by design)
+ * Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+ *                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+ *                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+ * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C8/M6: validated, allocatedBy ignored)
  * Human Modifications: None
- * Verification       : API integration tests (AssetApiIntegrationTest, TicketApiIntegrationTest) + docker compose smoke test in CI
- *                      Human review: Azmeer Hussain, 2026-11-16 - reviewed request fields, allocatedBy is just a name the caller types in
+ * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
+ *                      Human review: pending (PA3)
  * Confidence         : Medium
  * ======================================================================================
  */
 package edu.bu.cs763.helpdesk.web.dto;
 
-public record AllocateRequest(String allocatedBy) {
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+/**
+ * Optional body of POST /tickets/{id}/allocate. {@code allocatedBy} is still accepted for compatibility but is
+ * ignored (M6): the allocator recorded is always the token's sub.
+ */
+public record AllocateRequest(
+        @Size(max = 200) @Pattern(regexp = Patterns.SINGLE_LINE)
+        String allocatedBy) {
 }

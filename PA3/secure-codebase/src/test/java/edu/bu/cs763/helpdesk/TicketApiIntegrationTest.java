@@ -1,14 +1,14 @@
 /*
  * ======================================================================================
- * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+ * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
  * Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
- * Prompt Summary     : "build the Domain 2 service from ProjectPortalDomainServices.docx ... implement
- *                      all ... endpoints and the 5 functional requirements ... Java with Spring Boot and a
- *                      PostgreSQL database" (student prompt PA2-01, verbatim in PA2/.ai_logs/pa2-session-log.md)
- * AI Contribution    : 100% AI generated / 0% human refactored (naive PA2 baseline, no security by design)
+ * Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+ *                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+ *                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+ * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: O2: PA2 tests with valid tokens; M4/M6 assertions)
  * Human Modifications: None
- * Verification       : Executed in CI (mvn -B verify) as the API integration test suite
- *                      Human review: Azmeer Hussain, 2026-11-16 - reviewed all tests, covers the full ticket flow and some invalid transitions, nothing tests negative quantities, two allocations at once or rejecting an approved ticket
+ * Verification       : Executed by mvn -B verify (all tests pass); see PA3/secure-codebase/README.md for the test list
+ *                      Human review: pending (PA3)
  * Confidence         : Medium
  * ======================================================================================
  */
@@ -17,6 +17,7 @@ package edu.bu.cs763.helpdesk;
 import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -39,7 +40,7 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String laptop = createLaptop(3);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 2)));
 
-        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket))
+        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket).with(asAlice()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.ticket.status").value("PENDING"))
                 .andExpect(jsonPath("$.ticket.items", hasSize(1)))
@@ -57,17 +58,17 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
         approve(first);
 
-        mockMvc.perform(get("/api/v1/assets/tickets").param("status", "PENDING"))
+        mockMvc.perform(get("/api/v1/assets/tickets").with(asAlice()).param("status", "PENDING"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)));
-        mockMvc.perform(get("/api/v1/assets/tickets").param("status", "APPROVED"))
+        mockMvc.perform(get("/api/v1/assets/tickets").with(asAlice()).param("status", "APPROVED"))
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].id").value(first));
-        mockMvc.perform(get("/api/v1/assets/tickets").param("courseId", "CS763-F26").param("projectName", "Capstone A"))
+        mockMvc.perform(get("/api/v1/assets/tickets").with(asAlice()).param("courseId", "CS763-F26").param("projectName", "Capstone A"))
                 .andExpect(jsonPath("$", hasSize(2)));
-        mockMvc.perform(get("/api/v1/assets/tickets").param("assetId", laptop))
+        mockMvc.perform(get("/api/v1/assets/tickets").with(asAlice()).param("assetId", laptop))
                 .andExpect(jsonPath("$", hasSize(2)));
-        mockMvc.perform(get("/api/v1/assets/tickets").param("courseId", "NOPE"))
+        mockMvc.perform(get("/api/v1/assets/tickets").with(asAlice()).param("courseId", "NOPE"))
                 .andExpect(jsonPath("$", hasSize(0)));
     }
 
@@ -77,7 +78,7 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String laptop = createLaptop(5);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
 
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAlice())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("justification", "Need more units",
                                 "items", List.of(Map.of("assetId", laptop, "quantity", 4))))))
@@ -93,20 +94,21 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String laptop = createLaptop(3);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 2)));
 
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("status", "APPROVED", "reviewedBy", "IT Director"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("APPROVED"))
-                .andExpect(jsonPath("$.reviewedBy").value("IT Director"))
+                // PA3 (M6/C3): the reviewer is the admin token's sub; the "IT Director" text in the body is ignored
+                .andExpect(jsonPath("$.reviewedBy").value(TestTokens.ADMIN))
                 .andExpect(jsonPath("$.reviewedAt").isNotEmpty());
 
-        mockMvc.perform(get("/api/v1/assets/" + laptop))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin()))
                 .andExpect(jsonPath("$.availableStock").value(3))
                 .andExpect(jsonPath("$.status").value("RESERVED"));
 
         // approved tickets can no longer be edited
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAlice())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("justification", "changed"))))
                 .andExpect(status().isConflict());
@@ -117,17 +119,17 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String laptop = createLaptop(1);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
 
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("status", "REJECTED", "reviewedBy", "IT Director", "reviewNote", "no budget"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("REJECTED"));
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("status", "CLOSED"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("CLOSED"));
-        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket))
+        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket).with(asAlice()))
                 .andExpect(jsonPath("$.metrics.statusChanges").value(3));
     }
 
@@ -135,7 +137,7 @@ class TicketApiIntegrationTest extends ApiTestSupport {
     void cannotJumpToAllocatedThroughPut() throws Exception {
         String laptop = createLaptop(1);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
-        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket)
+        mockMvc.perform(put("/api/v1/assets/tickets/" + ticket).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("status", "ALLOCATED"))))
                 .andExpect(status().isConflict());
@@ -149,9 +151,9 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String approved = createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
         approve(approved);
 
-        mockMvc.perform(delete("/api/v1/assets/tickets/" + pending)).andExpect(status().isNoContent());
-        mockMvc.perform(get("/api/v1/assets/tickets/" + pending)).andExpect(status().isNotFound());
-        mockMvc.perform(delete("/api/v1/assets/tickets/" + approved)).andExpect(status().isConflict());
+        mockMvc.perform(delete("/api/v1/assets/tickets/" + pending).with(asAlice())).andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/v1/assets/tickets/" + pending).with(asAlice())).andExpect(status().isNotFound());
+        mockMvc.perform(delete("/api/v1/assets/tickets/" + approved).with(asAlice())).andExpect(status().isConflict());
     }
 
     // ---- POST /api/v1/assets/tickets/{ticket_id}/allocate ----
@@ -166,34 +168,37 @@ class TicketApiIntegrationTest extends ApiTestSupport {
                 Map.of("assetId", voucher, "quantity", 1, "voucherAmount", 250)));
         approve(ticket);
 
-        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate")
+        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate").with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("allocatedBy", "IT Admin"))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$", hasSize(3)))
                 .andExpect(jsonPath("$[?(@.category == 'LAPTOP')].issuedToken", everyItem(startsWith("HW-"))))
                 .andExpect(jsonPath("$[?(@.category == 'LAPTOP')].dueAt", hasSize(1)))
-                .andExpect(jsonPath("$[?(@.category == 'SOFTWARE_LICENSE')].issuedToken", hasItem("TEST-KEY-1234-ABCD")))
+                // PA3 (M4): each license allocation gets its own seat key instead of the shared pool key
+                .andExpect(jsonPath("$[?(@.category == 'SOFTWARE_LICENSE')].issuedToken", everyItem(startsWith("LIC-"))))
+                .andExpect(jsonPath("$[?(@.category == 'SOFTWARE_LICENSE')].issuedToken", not(hasItem("TEST-KEY-1234-ABCD"))))
                 .andExpect(jsonPath("$[?(@.category == 'CLOUD_VOUCHER')].issuedToken", everyItem(startsWith("VCH-"))));
 
-        mockMvc.perform(get("/api/v1/assets/" + laptop)).andExpect(jsonPath("$.availableStock").value(3));
-        mockMvc.perform(get("/api/v1/assets/" + license)).andExpect(jsonPath("$.availableStock").value(7));
-        mockMvc.perform(get("/api/v1/assets/" + voucher)).andExpect(jsonPath("$.voucherBalance").value(750.0));
-        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin())).andExpect(jsonPath("$.availableStock").value(3));
+        mockMvc.perform(get("/api/v1/assets/" + license).with(asAdmin())).andExpect(jsonPath("$.availableStock").value(7));
+        mockMvc.perform(get("/api/v1/assets/" + voucher).with(asAdmin())).andExpect(jsonPath("$.voucherBalance").value(750.0));
+        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket).with(asAlice()))
                 .andExpect(jsonPath("$.ticket.status").value("ALLOCATED"))
-                .andExpect(jsonPath("$.ticket.allocatedBy").value("IT Admin"))
+                // PA3 (M6/C3): the allocator is the admin token's sub; "IT Admin" in the body is ignored
+                .andExpect(jsonPath("$.ticket.allocatedBy").value(TestTokens.ADMIN))
                 .andExpect(jsonPath("$.allocations", hasSize(3)));
 
         // allocating twice is rejected
-        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate")).andExpect(status().isConflict());
+        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate").with(asAdmin())).andExpect(status().isConflict());
     }
 
     @Test
     void pendingTicketCannotBeAllocated() throws Exception {
         String laptop = createLaptop(5);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 1)));
-        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate")).andExpect(status().isConflict());
-        mockMvc.perform(get("/api/v1/assets/" + laptop)).andExpect(jsonPath("$.availableStock").value(5));
+        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate").with(asAdmin())).andExpect(status().isConflict());
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin())).andExpect(jsonPath("$.availableStock").value(5));
     }
 
     @Test
@@ -205,12 +210,12 @@ class TicketApiIntegrationTest extends ApiTestSupport {
                 Map.of("assetId", voucher, "quantity", 1, "voucherAmount", 150)));
         approve(ticket);
 
-        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate")).andExpect(status().isConflict());
+        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate").with(asAdmin())).andExpect(status().isConflict());
 
         // nothing changed: laptop stock and voucher balance intact, ticket still APPROVED
-        mockMvc.perform(get("/api/v1/assets/" + laptop)).andExpect(jsonPath("$.availableStock").value(5));
-        mockMvc.perform(get("/api/v1/assets/" + voucher)).andExpect(jsonPath("$.voucherBalance").value(100.0));
-        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin())).andExpect(jsonPath("$.availableStock").value(5));
+        mockMvc.perform(get("/api/v1/assets/" + voucher).with(asAdmin())).andExpect(jsonPath("$.voucherBalance").value(100.0));
+        mockMvc.perform(get("/api/v1/assets/tickets/" + ticket).with(asAlice()))
                 .andExpect(jsonPath("$.ticket.status").value("APPROVED"))
                 .andExpect(jsonPath("$.allocations", hasSize(0)));
     }
@@ -220,6 +225,6 @@ class TicketApiIntegrationTest extends ApiTestSupport {
         String laptop = createLaptop(1);
         String ticket = createTicket(List.of(Map.of("assetId", laptop, "quantity", 3)));
         approve(ticket);
-        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate")).andExpect(status().isConflict());
+        mockMvc.perform(post("/api/v1/assets/tickets/" + ticket + "/allocate").with(asAdmin())).andExpect(status().isConflict());
     }
 }

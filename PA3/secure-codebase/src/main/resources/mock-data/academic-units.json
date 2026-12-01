@@ -4,14 +4,14 @@
     { "id": "ENG-ECE", "name": "Electrical & Computer Engineering" }
   ],
   "courses": [
-    { "id": "CS763-F26", "code": "CS763", "title": "Secure Software Development", "departmentProgram": "MET-CS", "instructor": "Course Instructor (mock)" },
-    { "id": "CS673-F26", "code": "CS673", "title": "Software Engineering", "departmentProgram": "MET-CS", "instructor": "Course Instructor (mock)" }
+    { "id": "CS763-F26", "code": "CS763", "title": "Secure Software Development", "departmentProgram": "MET-CS", "instructor": "Course Instructor (mock)", "instructorSubs": ["alice"] },
+    { "id": "CS673-F26", "code": "CS673", "title": "Software Engineering", "departmentProgram": "MET-CS", "instructor": "Course Instructor (mock)", "instructorSubs": ["bob"] }
   ],
   "labs": [
-    { "id": "LAB-IOT", "name": "IoT Systems Lab", "departmentProgram": "ENG-ECE", "facultyAdvisor": "Lab Advisor (mock)" },
-    { "id": "LAB-SEC", "name": "Security Research Lab", "departmentProgram": "MET-CS", "facultyAdvisor": "Lab Advisor (mock)" }
+    { "id": "LAB-IOT", "name": "IoT Systems Lab", "departmentProgram": "ENG-ECE", "facultyAdvisor": "Lab Advisor (mock)", "facultyAdvisorSubs": ["bob"] },
+    { "id": "LAB-SEC", "name": "Security Research Lab", "departmentProgram": "MET-CS", "facultyAdvisor": "Lab Advisor (mock)", "facultyAdvisorSubs": ["alice", "carol"] }
   ],
   "itDirectors": [
-    { "id": "it-dir-01", "name": "IT Director (mock)" }
+    { "id": "it-dir-01", "name": "IT Director (mock)", "sub": "it-director" }
   ]
 }

@@ -1,21 +1,24 @@
 /*
  * ======================================================================================
- * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+ * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
  * Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
- * Prompt Summary     : "build the Domain 2 service from ProjectPortalDomainServices.docx ... implement
- *                      all ... endpoints and the 5 functional requirements ... Java with Spring Boot and a
- *                      PostgreSQL database" (student prompt PA2-01, verbatim in PA2/.ai_logs/pa2-session-log.md)
- * AI Contribution    : 100% AI generated / 0% human refactored (naive PA2 baseline, no security by design)
+ * Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+ *                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+ *                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+ * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: O2: PA2 tests with valid tokens; M4 seat-key assertion)
  * Human Modifications: None
- * Verification       : Executed in CI (mvn -B verify) as the API integration test suite
- *                      Human review: Azmeer Hussain, 2026-11-16 - reviewed all tests, covers create/search/update/delete/return and a few conflict cases, nothing tests negative stock, deleting an asset in use or who is calling
+ * Verification       : Executed by mvn -B verify (all tests pass); see PA3/secure-codebase/README.md for the test list
+ *                      Human review: pending (PA3)
  * Confidence         : Medium
  * ======================================================================================
  */
 package edu.bu.cs763.helpdesk;
 
-import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -46,7 +49,7 @@ class AssetApiIntegrationTest extends ApiTestSupport {
     @Test
     void createAssetDefaultsAvailableStockAndStatus() throws Exception {
         String id = createLaptop(5);
-        mockMvc.perform(get("/api/v1/assets/" + id))
+        mockMvc.perform(get("/api/v1/assets/" + id).with(asAdmin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Test Laptop"))
                 .andExpect(jsonPath("$.totalStock").value(5))
@@ -62,18 +65,18 @@ class AssetApiIntegrationTest extends ApiTestSupport {
         createVoucher(1000);
         createLicense(10);
 
-        mockMvc.perform(get("/api/v1/assets").param("category", "LAPTOP"))
+        mockMvc.perform(get("/api/v1/assets").with(asAdmin()).param("category", "LAPTOP"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].category").value("LAPTOP"));
 
-        mockMvc.perform(get("/api/v1/assets").param("departmentProgram", "MET-CS").param("status", "AVAILABLE"))
+        mockMvc.perform(get("/api/v1/assets").with(asAdmin()).param("departmentProgram", "MET-CS").param("status", "AVAILABLE"))
                 .andExpect(jsonPath("$", hasSize(3)));
 
-        mockMvc.perform(get("/api/v1/assets").param("courseId", "CS763-F26"))
+        mockMvc.perform(get("/api/v1/assets").with(asAdmin()).param("courseId", "CS763-F26"))
                 .andExpect(jsonPath("$", hasSize(2)));
 
-        mockMvc.perform(get("/api/v1/assets").param("labId", "LAB-SEC").param("q", "ide"))
+        mockMvc.perform(get("/api/v1/assets").with(asAdmin()).param("labId", "LAB-SEC").param("q", "ide"))
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].category").value("SOFTWARE_LICENSE"));
     }
@@ -83,7 +86,7 @@ class AssetApiIntegrationTest extends ApiTestSupport {
     void readUpdateDeleteAsset() throws Exception {
         String id = createLaptop(2);
 
-        mockMvc.perform(put("/api/v1/assets/" + id)
+        mockMvc.perform(put("/api/v1/assets/" + id).with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("name", "Renamed Laptop", "totalStock", 4, "availableStock", 4))))
                 .andExpect(status().isOk())
@@ -91,13 +94,13 @@ class AssetApiIntegrationTest extends ApiTestSupport {
                 .andExpect(jsonPath("$.totalStock").value(4))
                 .andExpect(jsonPath("$.category").value("LAPTOP"));
 
-        mockMvc.perform(delete("/api/v1/assets/" + id)).andExpect(status().isNoContent());
-        mockMvc.perform(get("/api/v1/assets/" + id)).andExpect(status().isNotFound());
+        mockMvc.perform(delete("/api/v1/assets/" + id).with(asAdmin())).andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/v1/assets/" + id).with(asAdmin())).andExpect(status().isNotFound());
     }
 
     @Test
     void unknownAssetReturns404() throws Exception {
-        mockMvc.perform(get("/api/v1/assets/" + UUID.randomUUID())).andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/v1/assets/" + UUID.randomUUID()).with(asAdmin())).andExpect(status().isNotFound());
     }
 
     // ---- POST /api/v1/assets/{asset_id}/return ----
@@ -109,11 +112,11 @@ class AssetApiIntegrationTest extends ApiTestSupport {
         String allocations = allocate(ticket);
         String allocationId = JsonPath.read(allocations, "$[0].id");
 
-        mockMvc.perform(get("/api/v1/assets/" + laptop))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin()))
                 .andExpect(jsonPath("$.availableStock").value(0))
                 .andExpect(jsonPath("$.status").value("CHECKED_OUT"));
 
-        mockMvc.perform(post("/api/v1/assets/" + laptop + "/return")
+        mockMvc.perform(post("/api/v1/assets/" + laptop + "/return").with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("allocationId", allocationId))))
                 .andExpect(status().isOk())
@@ -121,12 +124,12 @@ class AssetApiIntegrationTest extends ApiTestSupport {
                 .andExpect(jsonPath("$.returnedAt").isNotEmpty())
                 .andExpect(jsonPath("$.checkoutDurationHours").value(0));
 
-        mockMvc.perform(get("/api/v1/assets/" + laptop))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin()))
                 .andExpect(jsonPath("$.availableStock").value(1))
                 .andExpect(jsonPath("$.status").value("AVAILABLE"));
 
         // second return of the same allocation is rejected
-        mockMvc.perform(post("/api/v1/assets/" + laptop + "/return")
+        mockMvc.perform(post("/api/v1/assets/" + laptop + "/return").with(asAdmin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json(Map.of("allocationId", allocationId))))
                 .andExpect(status().isConflict());
@@ -135,7 +138,7 @@ class AssetApiIntegrationTest extends ApiTestSupport {
     @Test
     void returningNonPhysicalAssetIsRejected() throws Exception {
         String voucher = createVoucher(100);
-        mockMvc.perform(post("/api/v1/assets/" + voucher + "/return"))
+        mockMvc.perform(post("/api/v1/assets/" + voucher + "/return").with(asAdmin()))
                 .andExpect(status().isConflict());
     }
 
@@ -152,16 +155,19 @@ class AssetApiIntegrationTest extends ApiTestSupport {
         approve(ticket);
         allocate(ticket);
 
-        mockMvc.perform(get("/api/v1/assets/allocations").param("courseId", "CS763-F26"))
+        mockMvc.perform(get("/api/v1/assets/allocations").with(asAdmin()).param("courseId", "CS763-F26"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activeAllocations").value(3))
                 .andExpect(jsonPath("$.checkedOutUnits").value(2))
                 .andExpect(jsonPath("$.overdueUnits").value(0))
                 .andExpect(jsonPath("$.voucherCreditAllocated").value(120.50))
-                .andExpect(jsonPath("$.assignedSoftwareKeys", hasItem("TEST-KEY-1234-ABCD")))
+                // PA3 (M4): the license allocation carries its own seat key, not the shared pool key
+                .andExpect(jsonPath("$.assignedSoftwareKeys", hasSize(1)))
+                .andExpect(jsonPath("$.assignedSoftwareKeys", everyItem(startsWith("LIC-"))))
+                .andExpect(jsonPath("$.assignedSoftwareKeys", not(hasItem("TEST-KEY-1234-ABCD"))))
                 .andExpect(jsonPath("$.allocations", hasSize(3)));
 
-        mockMvc.perform(get("/api/v1/assets/allocations").param("labId", "LAB-OTHER"))
+        mockMvc.perform(get("/api/v1/assets/allocations").with(asAdmin()).param("labId", "LAB-OTHER"))
                 .andExpect(jsonPath("$.activeAllocations").value(0));
     }
 
@@ -181,8 +187,8 @@ class AssetApiIntegrationTest extends ApiTestSupport {
 
         Allocation reloaded = allocationRepository.findById(allocation.getId()).orElseThrow();
         org.junit.jupiter.api.Assertions.assertEquals(AllocationStatus.OVERDUE, reloaded.getStatus());
-        mockMvc.perform(get("/api/v1/assets/" + laptop)).andExpect(jsonPath("$.status").value("OVERDUE"));
-        mockMvc.perform(get("/api/v1/assets/allocations").param("courseId", "CS763-F26"))
+        mockMvc.perform(get("/api/v1/assets/" + laptop).with(asAdmin())).andExpect(jsonPath("$.status").value("OVERDUE"));
+        mockMvc.perform(get("/api/v1/assets/allocations").with(asAdmin()).param("courseId", "CS763-F26"))
                 .andExpect(jsonPath("$.overdueUnits").value(1));
     }
 }

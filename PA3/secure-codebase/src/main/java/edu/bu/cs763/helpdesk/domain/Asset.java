@@ -1,14 +1,14 @@
 /*
  * ======================================================================================
- * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL 16 · Maven · Docker
+ * Language / Stack   : Java 21 · Spring Boot 3.3 · Spring Security 6 (OAuth2 resource server) · Spring Data JPA · PostgreSQL 16 · Maven · Docker
  * Tool               : Claude (Anthropic), model claude-opus-5-5, Claude Code-based agentic session
- * Prompt Summary     : "build the Domain 2 service from ProjectPortalDomainServices.docx ... implement
- *                      all ... endpoints and the 5 functional requirements ... Java with Spring Boot and a
- *                      PostgreSQL database" (student prompt PA2-01, verbatim in PA2/.ai_logs/pa2-session-log.md)
- * AI Contribution    : 100% AI generated / 0% human refactored (naive PA2 baseline, no security by design)
+ * Prompt Summary     : "You're a security engineer hardening an existing codebase. Fix the security flaws without
+ *                      adding any new features, and keep the API routes and behaviour the same." (student prompt PA3-01,
+ *                      verbatim in PA3/.ai_logs/pa3-session-log.md)
+ * AI Contribution    : 100% AI generated / 0% human refactored (PA3 hardening of the PA2 file: C3/C6: creator sub, license key stored as ciphertext)
  * Human Modifications: None
- * Verification       : API integration tests (AssetApiIntegrationTest, TicketApiIntegrationTest) + docker compose smoke test in CI
- *                      Human review: Azmeer Hussain, 2026-11-16 - reviewed fields, returned straight from the API so licenseKey is exposed
+ * Verification       : mvn -B verify (PA2 API integration tests + PA3 security tests) and smoke-test.sh against docker compose
+ *                      Human review: pending (PA3)
  * Confidence         : Medium
  * ======================================================================================
  */
@@ -47,7 +47,12 @@ public class Asset {
 
     private BigDecimal voucherBalance;
 
-    private String licenseKey;
+    /** C6: AES-256-GCM ciphertext of the license key (see FieldEncryptor). Never serialised. */
+    @Column(name = "license_key")
+    private String licenseKeyCiphertext;
+
+    /** C3: token sub of the admin who created the asset. */
+    private String createdBySub;
 
     private Integer maxCheckoutDays;
 
@@ -136,12 +141,20 @@ public class Asset {
         this.voucherBalance = voucherBalance;
     }
 
-    public String getLicenseKey() {
-        return licenseKey;
+    public String getLicenseKeyCiphertext() {
+        return licenseKeyCiphertext;
     }
 
-    public void setLicenseKey(String licenseKey) {
-        this.licenseKey = licenseKey;
+    public void setLicenseKeyCiphertext(String licenseKeyCiphertext) {
+        this.licenseKeyCiphertext = licenseKeyCiphertext;
+    }
+
+    public String getCreatedBySub() {
+        return createdBySub;
+    }
+
+    public void setCreatedBySub(String createdBySub) {
+        this.createdBySub = createdBySub;
     }
 
     public Integer getMaxCheckoutDays() {
