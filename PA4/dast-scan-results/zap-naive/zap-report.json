@@ -1,0 +1,1141 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Mon, 7 Dec 2026 20:28:31",
+	"created": "2026-12-07T20:28:31.486494619Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://localhost:8081",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "58"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "39"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "93"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.ctype.application/vnd.spring-boot.actuator.v3+json",
+			"description": "Percentage of endpoints with content type application/vnd.spring-boot.actuator.v3+json",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "22"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "53"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "16"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8081",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "49"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://localhost:8081",
+			"@host": "localhost",
+			"@port": "8081",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "30001",
+					"alertRef": "30001",
+					"alert": "Buffer Overflow",
+					"name": "Buffer Overflow",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Buffer overflow errors are characterized by the overwriting of memory spaces of the background web process, which should have never been modified intentionally or unintentionally. Overwriting values of the IP (Instruction Pointer), BP (Base Pointer) and other registers causes exceptions, segmentation faults, and other process errors to occur. Usually these errors end execution of the application in an unexpected way.</p>",
+					"instances":[ 
+						{
+							"id": "4143",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "courseId",
+							"attack": "mElpGfhGXmRivOTekMtIIGOHJFditciAEwqbmZQOKhDJtQvhFLdOvILwBkvxXoFtRPUZUddrrcjukBxGQLbSCpfkeqhRFHNSJrmSxPnfDqWWrRWcxKghKuCGXFyLXPYwWMvOGTUQnjwYoCgOOKLvdvOYYSsekqPFTRLsbDZoVRDUJKadYVSqXYxZHYiOWtLQopgqcYOocAibTLpuDinyDHbvlTKpMRopeRMwMYbaviwXsXMiofqrrLHjDBYDpHYipUiMiPnTtwoXxCFpAYpEgekeEHfwYXOccFViljEXVxjYAHBDSJWFBlAOffFpIkysweMmmcovwrMbjMofSkismvMcYyvAnUXfKnfoLUrEGRetCxOZBTXICqbnmPtuFmyOeiWDTlAhjgklCscYMalKfnIobSJHuVddgsBgBuiNDwMLPNofsJPifjLGmxtiyxuwSDVRXQKiAOHOVrfaWNxUoVNDlEDpCRyMQOmUMpgOjyQPrmoUfNEixKeNEjUhVvxoHQjhnmZgStPHjOiJfkTpysIdsgedhoDFtcTvEByZZrpAPLHhcdKdIlNQJKwDQIPhYtFoNZZdliGEQURstHtNUiLbxcBAUVQZYepMFLuvKQABMTolTqnHQuIFiZjQsvjLFYhatgFNrEEnwGiCBcNUMDhWxAfDpOeOIMoGQACqmWQGCPxlrWthcgnJCbhcSGLitwUDfqeSrgioYvXgyraUwRRsPcFIrOELnlkaIKrWVBgCdStjlrIhgFbOFVTvNmsmdpCQQjBFVbyabPwSjFuPGJNjviEEdbOylCPIFKFiOrehwqFIfjDieExgIxkAvKAFPajIBnGtiPFqsQjQEdqTlMgKfFByPmXUQdbCfLNVUcMYqauUcoMLLROWeDbwjEaXugLBaWCNJjYitGVjKuMsjUTVqpPKvQnQfDAlZtrUvyvyEpglwaOUwAStQOwmETMhiFhTTvFluiIpSNDTObfcufEcVINvJBWdcRqlSITBmJmpeUgrTvVKkHslPSMlvIpBgvpUjPaLvSYhDRGcsEDiBTUFHvsOojIDCoeqkLjWIUqGfPNXIFLFkelFeIBxBYWQRlkFuaYgppsxrJJWAaMmsFlAuGHUdQEuEjtYdtRseEsUrARKDRFXfmaFPyAwukHbZuMmMbBAUZxpWbZQYeyqpPGHioUMMyadNHKeWuRKbdqeAGdKlRBQJvWTenkhcqEQUViJIQkYagXbcGLqCykukAaFNcKYCUxjrAQUrDsRcZGBWdDndMVjoPvsDbMWYhyBNGeMOYGYuNmGeBXsqCWwyXxvGXMkDEtMNcbjovsWOnVLDYCPeGXiZUrLGgECMQyQKZBnriZCVPQiknyCgSHxYOimsKsdIMKSIKOmqKlnrhWaWORdLrWwBqTuIRGNGqZiZrRVWQgahrWocsvRhNAHRINjNREsXKfDtXidrsmUklknABOkcOgkwQLOoIjPQMIIwTtbrekEpbmayFsExHgIPnJTtagSdGjiOcuvXMPnLUXkfhpdrISAqSrWMwcFfnFujUoBTDfiPjIMgIcnUBiwbyoWDxZjEyRnkLLliMlolZkixEIhHVprdEBmBtJISmCPuKeREodCbxpdFmWOlNDALALWGwOEHthOvJfZNnsWVQHjJAtckmKPoSfmoCjISeABxFvFABtHnPQZcrveHkeAyfxVmCalwcATQeiqVQxPnYCEftrYDbFFdUqNFdngDGIiUIvuSDZnhrgCFxSxPILcPWfMfqqatCiTTXTOysjQchZehqOJuiGqFBoOUHJShdBQKyDwMpbkcRJJiWfLDOAxmnhymjohhJVcBXiaFUQoqKSmTLVlTwEpALpAGapFAZdnjQRFABjTjJlITAWQMBKFehiDcOiMBMHCFCMasftYObpbmppWVlbghsfvvTiqFcHksvHLPWZngLAxJHlTudIiSwSMiFIrveduuSKMLQqsswlnAZiRwKjvDRTrILuEkwuNahPainRJAWFQmKhJTCbpdLWFlPeBgPBynPcjhLGgWTDGqoCyiYgnQamxOldtFxPCIUCtBeMNMOoPQLYiEOgXLbGrFqeKcJTCYLCCiBMfHSSxmDaeLPbR",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4135",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "departmentProgram",
+							"attack": "ptrltPbZSdCKPNUKfQGhUtvwxWJweMtocDLIRhjNpEabqnLnoJBRMdEbLfWmqUeJAMslOgGXCgondOQLioeEAotpVBcMxaaWIsMycJUAaYFCZeuLRfpZYrtWOhpTrwTigZttXbEuFSLAYcSIsXLjvNVrvhSMsfkobIaXjYIOKnWyAumibhbaTLYvRbpdrLNcBKcDFLymRXocvRSFSAOAVEkFNYoWgwNtDHdXXlbckboVAGgKeDgLLmhqYRvuUKAALDBCEyTYJcbnIhXkvlCFapxBVGoZaHNAAHumlhwDveWQalEUwZTLfkMmddQWsFlwUpalhBTDwNlWYsDIxOqvYgTfPwdBojpEhAfqGKZyUcmpgXiCReGAecYkWCaCJnxHcWcSYxowhejePKIBQvjZqyAPQHaXotIVwYSkAwPlVIdiOmsyhMpEtXuJytoKeuccYlIUfsUCZGhAKioonIgebQNUxCEdkBgMRPBYBypBejdAEZROjSeNpTokuXFMItkZbTTqIHVDLXYfJUarPFpwaasejWlsAySiknqAAtPlsrPOoALevaEnLVUQDtpyIHNPWEDnFOJppGAJmdMNpyUMtAvCuXaSiZqAZBUeCSkUBOBArQBRjuFoswEYEMuKgjkuEFbKjfVSuXkcmyarcEQAAbwCRIBwyoYWLxIoJLUhDtwmbBefyPeWjudUalPCKXLkNCuIiyuHiTIZxKKkGZqyUOtCNvHHZNxfkxVCGBTAhGubFPEZYfybKCSqggEFXdAlgywRWRRGjZenNrnolafBgcZajbssaPYFUsykoUHVORgphtNSgnRvaISxnQLMwBhHNpoUcPAAQMFdDsYDYgirAUtvuJCKIxOBgHYWrbXxrPtwxKXBbSuVxfTypvJsLRbcoFeIiNeXQrpViImRZkwraDpYRZiXjWKFBxLfBOTaToZJMKRaWDMGeQrcUIKCZyRXcgAuwymXBkanHWBJmFkLKmdRZnPvBJDMfcTdHMFHbvolunibuSRBEfhmUkMmcVGMbLJMXUsefYjfVLhBnuBtSnlkoAcvXMmEuMrAPvksoGVxedHLrRAUaWnRRQQSAHVswVjhYkTwYRwmTeCdBRhMtgiWLtPnDtqskIFbMNlcLgdFSJhMMbptAJcnrjlyqpopfbbaVgkYYmdrSQAVGvnmbJUlNNtyxxfatJAlIpgfktThHnXrrdhEJljKsRrGfQMpZIiYretmMxWyIaaJujFBSiVQVURjOTOcvhKDTWdblrWhBWCeyAuoqnFGUJekbNlqipLhjLyyxofJGvEbZOAjyxdswvEtkqAcSbthNKHGaupGWiriwmEGQmodZgMidrFVqHkrnRrCTGxSraRToUtpdAVWZrUsljRNqrMgrDDAIvkqgJOVwbMIGNNTvuxhyhHRoltMNkbUrAAshGxoEDJyDLofBtmJtQMonlrMIMcJPoXriZTHEowFAQHxvdorEKlvKtjArtOMSgfxBPpUGkXofYJiYIOWiTJsOZXhDecTOdWsiwiVUwNZFnQifepmkbTDIoEDTGAPYXxWgJgfkXXERPtheEUtBXRldhmmLYkKuteZsvZAZYqxlZZDwTlmfYevCFsPpLqOMtlilQPBShePVOSJsyiaotVeHewvFIvWKqKTxpbMwOfYlGvRGRvjmrajTCXrJoUPvUwZFBnCgFlrXTFnDwMeaEiiLDWQQiiVdwNUHPHBQTbbcdDctNncVpeRVweCytMMRSvJsEnNUyBBKuPhfrebrtRdgMSWYcLNtorrwkgTMKUvZfBNPOykrULVTvDZcSYhGbOkcVJSMsBAQAjsKmBKKrUGwyQsHrEJVeFIrPLYKFpqYNPbpfhFVwaOSKPlSbKcYVJRlPoxbNFVmnfCPygKnUcqusIYTWOBODAlyucQlkTwiIeXHBVBCsSNLjRVAjZfkvMREBvcEVPbHgQuZZjQrlcbpkOgfcGgiLewswXxtjkGvIJxxOASZlPIQiibeftJTrwkrDXcnSnhdVIOiNNdkHfAGPTjmAjQQHcRFMoONqgFmOAVOURiqQUNmevQCllSRJAixVSBkldqrUphuNJEyyEPTPQWVOPuFhFSEiBJdoHx",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4149",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "labId",
+							"attack": "BhGbTDxOyWuZZmIaOeDLLLEeToxtKFKeumDZiGsaghJjeGxDVjrAryuVimAKIWNrUEeWVobRKyQywJCBwtRbjinqNWjLAAhXqoixRNyxuSmpKkFhdtmnZFFiSnbMaSisJRyTNcVZDBwQRrPrlpjrmlIYBvvNbqEWWAYYMpuMEEjWCqmgkMDsOniUpgdQpmmAeHqCKCAmltHJKqPwTdsfGYCWiOHGWrNHoCQkwTFbaXTCdJieZSFLCosAIkWVsSHkIBbUdaULejOyawAEcIfFZEyWiAqHbJZlmYyavAhZZYdkCSjNHTifHKmdGNALppqKqqeyTVhZjqnRcMUPqxpqnvGfcmjqeBuALgcOrbctEPKTrTLFjwkffBUvbjrmTLJaosAEnRbNOgLSNASFsyQNMICbQdkkmteriLSMEvVwtUFFPiCCLKMeTtIQAmHTGBfOByWwHUDtGduDYcFjGtFitHVSsrxDectvZijQjVDEjqtxgdkwrgVxreExTcIJRVPEsiLHLLZcJSdwLMraZxIOkNxaiRNZNMcfAqIrkEHCQtyhrKHnsmRKLFyBhfKdxrpsJMxwdYGufYqUxacxofxEqgwAPqadZvfSnwPvyCwjwfvxPiVRCCUtOyxRoyPNGNOTGFFgZtXpgTDnLJUFbqpRZuObQFQFGYYNtOmHRBjyKrtlNfMWdOdaJNccDTkkfTnObiXEbuRrQRVrkyaenxkmTIvCgahBgeuPfsZNXGGvrFjclKhOroNrPUHoaRrDVZVpUHiLXdydmgpQKvEOgnELmkKOYePwQcYCNYDTtYnCnuYRDpUsSklbIKijUqxLPjhDiJOQeTmAiuaOWqeMWWhRBvjWmDMagNrumrCUAeMbFcWjjMcnNQMdxfjRbNvGYXkluAFZffgFLjQEChxWVgsVATEHfUbuXnbHZYtunZEiQdSZkEJDbFnRMmJLPlSdivMSyZxMmhopkxsnAuOxbgwwYGCJjyMeCPCTdhjJCQEctEfojwOEmfEOIKwZBWPxDTwDlEDFSrEvjqcoIejdyDtUBeFVInBHIdSiubbdpHJHmxDNgouXyQScnjtiUwliLLAthFatNSTRFSgdRxriqqwCiYYTBrJXLLOsSsNyneSpUdYSVXhEIFusGhLupEFjDoucrCZmjhRtitYKItcNWrDcdEXTWMSeSPoHgCnEFWDPKSEVYYSEhiBHFhfwFvYAHWKVaJhFHjNbrhCBlJjMEkEPAgFKxcOfuLfRMqKpDyyDAdNQVlFPPAIQYsIwfkYMVNTlojbTmAgHTUEVheaxIqEAkBfjNsfENbpcnkxslHTGclLpCmuBdquNJTLtjcewsTmAhAdTBThOrAyaAOUaFyUDGZJNYhvBHaLSdNibrlwfuudPiswjwNqrtWMepjjrnmARMJmXLOElNJocUxZfdPaACVxhBSJIMwjCgXrcVvCDEDOUnYoHhxJiNQMSchaATBfqiliyQFKyOswdKLHpqNYoEYGZumuYmeYnkprZHthoEfhZEEuYkYQggwAOxceHImqsMdlWpkPIqfRfLaRvpsNnFZHgmteGtYyorkRKwipmoDeXRojBWBEKnemuGMQGZeNYFjpwnvNeIxnGZGEpxjaJXGQstIFRjLZCyqXfMVXgkTLDbwHsDNjUQGALJDTcjZuodsJHpBEUTLyjLpIFwRaYJCfGDjaATHrgslMFRJZVIftyERoyLZutCsQmPZfjWfkVOZWKbWtjMvkqJSYneXXjbqgxEbjwMnSgxusMlqphqMcBXxyYVOclGghwAKjhWjxGwIlKhOdDRUrVKPZjSWsOmQCbXGRfJTqBJwNqpZaTFPqeyrMxsRHlyUcFhFKUAufiZBLTqKIQJUoIvwAeYEZlFXxDvDjWaHSkIUcCvaeGvkiikKhmDIBoAptVxeAIRVXmiZFARKnuojgSmLAkWJUOfheVdBbiEujQFREeyIylPKIYTVipfMAncopsMDbKZUBKnfXJwjlhlqGfYWbIWOuaIERUuviXVXYHcqCDvngIhoPrSCUxJGQNeLBpHMDXQqtBMPRHAMyQRvpQYkHQZLwiQhFjmYFinbUqvkSWKZQiFPAxjfuuAnes",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4157",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "licenseKey",
+							"attack": "TwUjBDorWjKcZeMlKHqPMJBylgrtpokHgxysIkePrndtmobSsPsAaTpJQALlQaLOqIuFoYQJNlJGUySVEesdnItvXHUbJbZYHALAXncAbwjvpXhBqhKhbaoFrokNbPDVLHhNLBKQsUDtsSYWjVVVDrpgxYkCUZsDqOiBogdpDJSUblBOhHYArhIjUhFLInmBVyhfOHPBRDpfpuyGWocBUGcjdiTtdQKEIaZnhITxxgRgFCWilDYyFOABttJEoqvVaclaEnekXfDfxUUdSKUToLExACDGNXYWskByQTbopHQXFaArPpTBAfbVGrsDciLXgrMOOcdJJebuhertshxwMbgLZirgVXGcbWybQLWNvxJGHvWcWnPXbibXQhoEtHHpcQOQqSRJBRXNhgHKQicoFpOJnrTMhcbqjAEupHYMcBipxGHIIPRkTkbgOQXgDwqamGJJPjXAyNamOBTGboHGViIeKuoEnGSfThssoKklPvNgemCovQnFxLsjFlhbHrKMiooVENSIuHqTEPvyghwhfshjQxkrMZvuWImXlMuxVQdxeFwPQSiAdoVXmoetYdJooWcpESZbFViMZoVqttfZhMxFqSFVHjapjEGEyWhLihevLaZsKBYIdbmDxrHyAGTVAPqnvBipoEVZhGmjFXUhuciKqZqnmVgWXwpkimiJGajEhgprokGwLLFdsquLfPQSfMcVbOFsaZvWUPqMuoDsHWMEisKPJTYQqaWSNfUntTvpgMdqvDSSGwTXqRFVkhYiZZWVngtRLFhIcnVpZnvOxKBNfHaxVbpWBVuZshlZHdXfldkBkeMupvMvYGafsNLSUHGbKicecBnagaXholrtWxFHaTDErfsMNqsQtyhXwJhYdqsrbEbVYFlyvqpApvtSEDauxxJivOCUtJMcXSfRdvINOGQnQuPayaeLbyDUKfdJOUnyBpEGokWIxJBqPlKWmWUvpjATXBgMbjbRAeHDveEkwPddZfdJGwfDAjuoOnlmytxKKXuMftmLLQODKacpebxwqJjRyoIvuufoAcWOedcwBZJWhbjIRytignDRTXedHHaxHekfbXjbQCAjoLSXwCCufZhFqlFexNVGPJhSGyXUXRvREOmIEeXHLtEcgISwqpGEOZpESMoJkbPsfofhMtYMBThHZxHVhXMhgRbInRVPQrGIFmFnMWkALmdvfEpTLDURQrusFLysLXvyZNnSGqnrQrkEfDRKAvqvkPhRjTiLrmvUwYhVViITKWixjkBPjQhDNUAkdOWWvqjbCBKpEUycQtkDxeFXqZVAWXbplepCJGrFggaetLSBvZwGxTBimpPlHmUOGewaJFagmeJqaafOUAbClVnTlmktqpVIkaYtRSsItiINkyvwpTxeCxaGyBuNoCvJGgWxMZXVrXtCFcVKpruAZbnlneBQeRMiXgkFmLNNeCPJCmdbISCmMngSxeTATwflLOOCfYpvMneWHBJMTDUewilovmytJcUYuxaFEVsUZWJZWUHwQSCTqDWHSPriuhgAWujaMhauhQpEQwHMXVvcJICuCIesqtxOJhSDkiIxWxMqFplLiujokUZoYpyvRGceAuFRfQnyKKrudkZpuLXfCeTdtqamXJuqdHOXaKyhKJybWcBOUaPlqDiAsInRqWQlvfHWIdaXIoOkZUjIxtgrFthgtTomqDCFlOiYwuohNGdbKpWuXLXNpqyThqglwXyajWLfYHCDWCGLluIuYEQhXRIYgmHvPBaxEQAZOwNCXMZuWICZLxycUkEWmrMZHJYmnKqTrMSfRUiUwqIFwBHgFGoofJhxtXLAsZHewYJaabQkXRGrORDCqBgjCVidgyJRscvtAdBbXoUCuvgvaQcQvgeSJWFehfTBXvbLrDuHfMYgmHiYaMsGiDkTyckJyTAujNreeLTYChvFSFpvkdEmENsoMEbBXpVnInFCphBGMDckeckZhBouRrNmFmBqPvTaqKxqwYIxiMUHjqZGyKKfUCPThyPJWhwVcfXLmowtUfGPIhyKwJKXaRhnZRcbMHeLQAFVwRAnfJsYRyhOKGqdPJPBdcCRFDcwPYIBIWNbqZaOhWMsnUwFLuelGiaWPmhC",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4116",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "name",
+							"attack": "QAXmsJpkwgfIYkmsetUinBGTqygKfKgdpHaZpsOplpSNiVxCeZKXVcRajlAthOiFCEpnyfBDxHTfyZUyGCwjcdiemfqrXPNAHgmgjpTlJaUxIAjaxLTEKLWiiDSgyHbohDxAqCISrpBrCrNhJHPHXvfoDVuZQQsrPrFlFRgHPDwwFeufmZqQJjsxvntYTXMILAGgldZySXGFZOQhQHnhrBCnnblpnhWgTOoYMhGmKtqbjRIuuIxFNLGoEvwGcLjMANcZjZYmCJUgmVNfoFWyWpMlakNCuHceMPeDvEQKQbaJIpGOZludxqWRaKBgfdpUDuuBMvkwMQVBkOxfdDuYfLxQLNCdWxmAYJXLFDgktyOWODnSBOgrgieQItqMGGZphVslrtvFDWVchEIIUGIEtSxLOAjOPqiZTutPVQvZdYoMadqVYmAfCdySCJNEVtKGpkUcPvKwwThNnZhVpiHSRXFkEkDDmQwgQShHepxhRppZNauHncxdoiZvYnMWNlNmfjndjfCDFWWeVfYXIbHgFAwvJYOdKKCPABwGKuvmRlmFjgxKCMVOjqjUyQFixvInoqhPJtjLcYEAqRuDcPleRoiHnoPlBpGwNGdPQJaXlPFXMbLasvtAkNMTbsODwaSKpbJPbhgXiKrUgsYhNxnTgJcoDdZVVPLyTmZZHqdVnSFoiStXdmTNwInRqiPESZMKtHRJluHUodTajoekWJKYAcDgfJDpSSaGxAvswOkUhDXsEkMIfHaVgHnZqsLVYwvNLhAdjCBjPWWDOslRkSbxxWjtiUBMFKLVlhNDfVDyNrjUGInNwngDaQYPJpiqTGZUXbVNnnQhWEgbjYItWuMBBbFpdIAHjlIYHrGHWVGYZcNYksmIiBkxRsPVUVRFMnRTwVNDtGRGpVykKyXSESOwfeAKGQfbFJpcJXDAyMOUmDqxcoNjekDnYGpfgoSsLTYjGxYSfxSogQUCfcyCneUbflojSpReIYsnqIBvbhQuvUjoShXxJHiqVdrpaggfexowioHfSppawgDWcTcdHjMUyTYKpFEbBJlZZdccvburlPImWEBMaAIAclAbrprExDAQiaUbZIghCHaMaRHUpSTnbkEFYVSIbvnNhhXOeJFYoACTPdKvayAabOllVDJbsrIQFXmsgsUjkRKkJsSiAlSuvctYRyUQhYaWDKYpaFXKPEKoKUUwMQXOgihqYlPcjxsZDdWqeAdrUFnqMlgRAPKRNHGkmAxCmCjrehroJHhoiargyfnUctGlsbfjmCTEBRuvTvlssNSPlTeAqEAIFZyYkGQexntxfsbKCGBAuenLvgWtlwhhUIIWFdsYyymobeTSGcXrdkMggaMQAZPDWPcMohNhuTSKkmYDEqwoajjYkYkBgtaZVtopayqmiSlhtRBWdgywGSdsATeYksWSZpqFsWhADPOMlGDfMWHoDcDRCqmGbVMABpvytadNhQmRJoshVwGAUSOmhySUXPQXWXlgGNUVIngcxabjeYPIKkRIMjMoPOsNQOrCpRtIqZIQGlJMqCbcNSMfTwaMTxAtsqxUoVGhXiePWKFRdSeUepLhwEHUmGDqhZAtDuvwxAnBfStWINpkSCOPqaKZXUvupIwXBFHWsdZxBjYuPCXAXPuGBUohBjXlGekuMKLeAiEVrFyOxMUMpmEfqukZPvtoiQjdbGeGswFVUscOWscykdxPmqarpgVMSnKMerPAsBvUyLwjslhfdKUopPSisuipVpXBjjafPYWqhTBCpiqAfbYgJNJJxiJjAljTSEqtDVMdIyScqJSyrtifsXavjWIWxEoVocJBMhFOIXEWeVqTjpkLVuOTUSnPGFrSRLwBuOmVLtVHyfGOFhNvNlFykIRFBPkKmwCHEjegsnHuOJGjZigbQCZeRfjOtSMOMYbaDWRcQgUZsKfqSLJGLAFJeCVIIUrpAhkOboivupynqkuPfbPQroKBPgBbpkjFFajhUyMknMEQjRGwstJFEuFqNVIIlveQgDmjUnrStGLFWEbmxAvvlMIgfikuvBObXlhjVLctUMPZqLaMOxyDqSJMwMixFRvHEEDJPOdWEkThJlGfVoGbqxeIwwGfkjpC",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4137",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "courseId",
+							"attack": "mgXvfsyRJMWhLIegAiHWkgNJDjXKemvRfMesJVQAKTAYGPwdlTUhTgJOgVrQKrAChbPbuKPdlAFwEArAxKaBMYawhKckLswkdpTkbOuMdVYnWCfHASKEbAKTXqwiMqtBuOgyMeLUDmCZOYNmPLyDaxfgyCGAdtkpSxpRICFVyYfLiFZbrvjnyFbIcleBoHogJtkDltdeCSiHLxvKtgFoPTQruomdvtcPLKnOpVsUltyZwQCiiULOmxmpERoxyeDcfjBNQkQFbLDmYZXiQgEdShswVllUEJOCBpcuYqoxDcSAFXPEupXqKhbQyUaXxIwxcqWerjfZKkRGIjfXhOPSqtkbtOQBBDCaawqxFEwIGPFwvOGcrAIcIikHhMKUeIyTHCceMEOSlKDfxHIeExxUZqTBCHqpwaMnqNnVyJIbBivslCNDwKJHFaGVLnCmcyQBxJsSkMAsZKLXMfSsJihpAlpCsJGcGwHhKKcWrMZHBmOjDKJkAQtBHIAwHsBTynBYSxYYAtPJaYOwfuvbLBrkaGrgsxEauDWjGLotVBCuwPRpMuNMkdSneIqoHPvlsFNNsDLIeEJqXSLmEJJOTncvYZauOVtjkvgRORFwwoPHOhitoNfLmLIcVEutbEwxppaElBcPHhXnYkOlmhHnRMUZMGMIvYEqApriZeeeWFygTRkJLwuZVtCIXvGbFRXgZggHaIbOXscTgWDgOHdvmlvsbNuoOKVcyJiklNTycMjqpNeowJkGMVPnVyPqIIJwVlLSVnLBvWnOxDEhLNGlinTKfTkGsSjkusfjWovshojFiRFWfPEAWmelqEZBixHRhyemsdtPrnZKqETDeSDObnoFKhncObyPxssdMlVCwOGQDwoPQYagNvaYOZWwBRmDdGIlbJHGlgYjTkbGsDEiLgfgdfEAtDpskHQpHoNitYvaKAetnyFrumtxUameNFBdldQgAUqAAcfwyPBHMPowIqKeWqXeQmwcxROYoOrSJBnouBwEYCQOYNhrRjMKAkURGTyVPhSljGtOKraMOkBNuBBfyadmWmeCZKciTuuLXrmjMTSrLhAvAulSjoLEKWbkfFabVrZAJRtcmWQUvjiXfBlhFOMqiVdUecyyQlxSwbrNipioudjkGUoLfWvvMjeWUHwDerOcfCNkRhPimoJxiqwZnYYHkGCbIjHMZTktRVYwNFcZxvCBvbLscHuYXAeXymDBVXjpkuqnOPJXLMlXdCgIVNyuqSYbXsMHXhVgKropjSCkxSuOlDmYAMDTSoNOuWDkVJmyTufDXAoUKZVLgQpqPdfRwPMynjGkHoIDtcyDfILphJyOQOobRTtWcgoPfLEmcJBEkJRsiCIMODHPsOjSQmfhxlGODLCgKjGLHiBZQEEoQArtITijxArCPbWYVWRKQDLeEYMpDCNnlTbGIcgxxcfFDqsTmUZEqedFGWfTJBuRdBfaaCnXetIZWDrBKSCiSvhHopVAtddqaLddGCRlZsYPWXnxFNUqUUAUMxYpEMXAXjAoSACrNFwmJkmhsnOcufXgLjYMGNgclbhcsLmxrVHnsLsUdLkQeOursDiUPWaIOwErbRRCJHdYxHSJwVjHrijAIfhkEQkvMHksYiexTYNhBcUSinqbSqJYGCnGRExatReCFmDpLOcdqAmyDUmNkgpbLASTSpDkTypVrZDMIUkcfJokNQhxcDokVmouxkmDlXAWLEkRIgQywIvbfEBGSJBQpAOehJLoJvIZBdIoksFCcNHnPambSvEWbYBBJGZVCAdjwrfObvnnHHLodWNuRYBAicNbnsMsjPUtcSgHTEfPpUnZiaeXPyNSjahwDPdmieRivbUJZwKAuyPfXksmVtuGLxdbnnwuNtsgFDmMSvZPHHkBXMbQiydFJZsAJRnyMBrvlpffHrswZyuExSOTQjLTowKykpwRYyVchmjdgPcnmUJhyPqxvmTfvqmIpfQgqbUviCPqRDqUuFjBrTmxdNfjHVGoEtnyIXxZckByqnXUgFneQQVdddrdJmGpiKCmPTDXcCauvAtePHWmDLiLasDUUrMtsFmLAokZaZRiNbhwZRZblbnARZbMbrLblMDdYMyhCKpZ",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4160",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "justification",
+							"attack": "QMhhNVxsKayTblieXfFreuLKOKpQRVNWeEwjEdeWOXWVlHpCwuartQuZIKBDftvuscfySmwEpKkhgtVcwrIUDkqsnZRgBaoFWyNNkausKPTQkgVDlVXQkMrupYLvkiLNrhJjcddccmjmAxTlJQGhYWuRVGCtNFwBorVSGvQyRRLJgHLXbZFPvoMRVhiuVMVFcbYyJhMQmchmDAOaLJOuZwgQSZkcSMxfigSPEBaeNZkjuiSsBbVVIbEMXfyEgMJWLOyDyBhteoRxxDIVxXAqnqWnAgcgmNEexeCQAgGIytjcTGOuOhDSqRxZdTekuosIjYTwvvvFmQUGtOhDagBsvuXfhFaHSuiwubrnHHCnAsyIQAAHgdsRpPEIgMfrjULntnkglqKNLfweZIAfoAJCUXMeBVoKmsFtqrloqyDPxhuWmKeJFZoDNJyQHhTqRbLqUfFhKfjjOwjUQvExMqqPjoFZpMvRXjZUmHvMHCKQRjPFsxLWwppiQrAtCdQylWahesDPaWlrTuOsnBoEmCGxCjeNGIxCoDtyjewlemYXorBIUPFSGsyNUGlUaNTnVvCJkFuBnexTgKNyJPsbkUuhVuFcgPWKBOcnjbKOyebvCxceSRVMpvsSnhdKOewTaCunXawnntvneuoDqspFEnxsTXBdYJSRhOKfscHPcQTUFuZdXHAvBxlLQnmIjomXJKUxUVAWEpCghUlDQoHdKfrSPbZBaHVZKtwhxaHCYybLHQIWckMyuIFbZFhAQZVbxWebtTOmipkWTpWubGKYfAFhyKMYyayiYfQXSfoyRpcgjxVGInUnqLFtdCobDVFCGiWNOsKBXALbnXELILbUaVnJJllgCjnqxleXbRcpWOUvoQClHIyGneyxUCphOVDUfwMSFCCXXwyeuBwQYWMHZQfjaKFmewPpKjVcCWUarDPUcthHmtFymqexOTIGkRXKfnqOwZqvbAQrsJSYZqDGtDjqpsaShABuIiGvUVirdtmcMDgUXAIHgdsWYOoQnHHDdLRJIyvEhXpoTENAjWIqxekidZleMBIiHpgRdDhlsOqUgfKfrkACiCWBTBgbyDqGmEmsKZtjOCAQeaUiJbtJNprRlynAhImvTtgqRvsrHhCrovKlrDpOaFOsWjQcwdaJlKjNlsqnoXboihbnYSjkoCgWTFqNnwHUOMZRCXXwPGprxFwcEcWvdVlLOPnghDfbnZsfrCiwSqitOCHBcaQySAIwHtTgfVjqGnpoElMQamiEdbbmkNRRdpVxUvMoNlMjgrWgxfNHmVcqWPiQfJceoQPByspVvoZrbghKyerUSNhQUQHhydBghWtBAEhtQgcvskhAdeLtbWtVpOmwnwYyOdWmQGenpMupTKFqliCrdZurFpeVAnxXKrjPJKMSTFoCCExwxiAQCxRaYMjCCXRdhPOxfsKiAPLElFPCvYWwKVPjHTfcpobWnYCFVanJQHePCEIoVwibkhjMfoagGFFmMbDRJblimwIDbBYYhknkSihsSHJQmRWIkjrAIkJMRuMvtUTxotOnQFLPWbTMWNHFjvaJQMJsraxKAcfMFneubFtpMOfwRuBBGWRUgpYkPIjmOcUQkeOcVtWocJQtquDCJlnfqEqaoVACNdSBsFIBNrLqQloWnaHBKyEWmAspVFsqMKnFEKmgKKVbbumyNcEJaHatXCvHlhaqmmXkqWBMCKvYoxZTmKwQnLAsjfueqBxLJcJFBCbgKgpdkEQSkfrJNkeelZtuSGyDfRipbpRjvbGoWaoOQMpOYPhTpARhBjgNABbxwJWADWUdtSJkLtdmhitHnmApHHmgOjEQfDuGoMJvytmNNkVpwANECCTQNLyUSBJgvrNymbfqqgNnhxShJEiamfMHWlggqwhVnBaepwQIqCKIokOwFwNEUVCpsuxrvvRrdxdIQsZoZYkQPlyytiEZXbwdrKaMafJGJfGAeJOEmvXSEIayEaepVFctuujXyrJNbyOkUywSQfwPdPNfXFKXpfxfNILZKWMKXjEUXvvKPWTPgCUGQeGpePYvZQebKctGvnavwDGLjawVjglpQALAaVCvfWuACGkAEKOySRQPxSMBbkfZDjWB",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4145",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "labId",
+							"attack": "lKaXwKeTuHMCoPVbjyeAgvRQlgOnZecjrAwMvYOLvNGbuoyCNqDRnoAFJBhyORrOlVRoWracfnUVmDbMtaDPmlwThyIInjyuNAAtsaBpWFZBlwKkmySsnKkxldlkEmqydeRtYkRJbfDclKZndrStbhwXuduqpVfqvhSNAOpgJLspXownMqCvfFLrsirFdtYsKOcdbrWiYTMCQvBUvUxGHkmCIjZnADZpSWmfybQMRQcZYvGSZdVeyWdVMLYiAtGuAQpwfJcbCqVevYhvIDtKPtSyhZKqXEhOCddkEsieliyuFVtGiRyWimtkVHNhhEAuUuRiAwJTZSgTrJWbwwosBADQikMMadqKFNHKetsLVTemVExqWVLIHYLmHedBqMCmgQRXsqCqPJcmjXdJWAAjtroieeErrSWjIZqFqrJUPToatYllPHmCuvrftjdwpUvLdpeVysWOjHIDqXPgaocSjTjtLqECpDEXCmhvVlCqKiySxTUUVKGfhRrVJjUJtyvvTAlwKWXZuIkUqRWUXUmVFZRrfWZDHaRihhJAoZTjOJbxTufxgLaHfNyuZEGioGYRdoIKxSMOmGyYcEauIuusWtItwjtqLAnvxEuKnNmOmeohbeUnGrrNOVuTqspRZqSgjqukvXwFAlkKSsUHdtbZJjLGriDtgfthxQyZwMcPmlcxanRMgPnXOaNBBakKmVQBhmbnECyJcRBqOARXsiYUjoZujeoTceKqTMwilsyKYnZnHwCyTdMGEnRyrFAdVcwmUTkDmxOVodVuRkLWGVhfGKWhTwdowxkqXnTaVJdDnBAsLQDOKcpbRrBRkWbACWtaJMRJyixudpaxcIPljlyqGAbNALFnSRfgXhvIOoFteamfbkbNUXdYCZYFEwsPLbVgcaXAMOjJlNMqlabiiyWWdFLlapLVdKxhoXQIgDIbRChlxtwqxJsAsOFlNynnpgDUxZHTsIteESgCJYgPHnqRtMyQwoscPSQGZUggHuOXdLaQjPPImYOaTCgiKmmMaKJAVkgenOPCXkwBYDwWwujYKyXOSmKPCyfqDtvmBOJmedigXScyVHKQTldrgOyqHseAiQljOCtyyedBOpKrDDrdRqhGeNCnPPlMIrBKetMajiTiBCdPpGsluprcAuTiaAnaoOGjWPjXwbWjjnMsjayZBgqrsxuutaWiqIasIDtTIolUEnaGrySfipyQPSmgHEZVCMGIvdvwWobWqJEOheUwqUKdMDGUbgElibUpCGSVgocGeSUTGStuvysTBNiOhhqYpCFYNEMALoPGTUabuaOGjVxiHokQiIAVEHGOOkRJmvetlwWToLoiuguHQBuoEIjvQFqwFagIJTqkRlANFgZXlpkHcQugEqSkTAKVDGniBmxSjIgZBpfLEbkammLrXXkkdyCvQclnklUDFjYMBiWrSRZSKDvwsIhqSnrlxXGQeueLTuyLpyrCPwIUrpfZioECkdwGBdrkgJGpvRbEPMRQwxwGSgPcpxHHRUIVeYwbrcBqKHEoMwfHdJvaDSxbQQBwPBGSYOLfshLTdrfierjwQpMKnjUskIIQVStyAGxaCXmKrjkUEQqvXMHSTbQaEAJeDGrJaZcfTElMrfOOneukxfFMvrhhycnBCiFUVFJPPWQSrICjhsdDOndsGGFqxGTZfwBrJrWxcCwUPXskALDMhSQEfJZMEmexJlvrZxoxDsqtPqsVebKQUaxvNuwQEtlIKOdWAfDVZXlGAFJMqSQgitNuvyEGpVBRTRRvZaaksVaboZTHXKJuDquqaUIwkCWgqFpFBCJjQZrRDRbAepiGPsQnRYrJXwcjVVwxRvjBrmkLQSKSNjpStQoELSgvZeVCnmOUBOwckxwQPEUXkeQNQiFIfPpPoQGahvSumkFOCskOYyUMFOnZNNnSrDUvBLNQWPwGxxhIivwPAabSxVVImqdoMHxhxrxFNILupqSvErHPZMQMvckbLoFdOyGFXgxxwAOvFJeafSmcyOVwVJWvZTqFkLKfmbYgIJliLxGuTFOqiGQclhvPAjbPSFcLnRAISUKbpUqppqAcGAJbcZTUHIVFrSvUOKhIDDrLBCcdgawwuqESUUYl",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4155",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "projectName",
+							"attack": "yOaQrsEPEbkGmLTJsRVnhrQlBYeZZRASkCFmTeONBFXWHYwuvgqtAgaMxDmSrdaJgySHDOByHQSAQmDCkibSHnYQxTmqKvNkycjfSjCCpddNShBawxZQZueMwjcGSWSUdBwZfDobFyYiDovIFkqioYnQZLFVKymOOFFeoswdcPhmHpfVfACgPmZCbOMSwsBITNBVZLJWnwNvnZvGZRfHGcCIUnoxcwvVgDEjovgXFUxyUIZUIUExMnSrdZwKYtXVjrRvBZwkTHIYblxlnpfdyvcDipikEVFdremGrJjJpjNAcfkjBFQeUSBjGVYTUZpsVITpTTvqEFVUFpjxGAKFmHDQMYwYQudMTNAGaCijGCFpmMbbxJZUWHWWmugKLGbmpOOdisocgavUbwvfjmMgYqbewbeqhmBuUvfUeJincudxrIZmKsaoTiovdXRLoOJbiEdcBVZRTVqIQPsvIZjfVjhvQxLYtbYVeowlNjCrCBGiXrPnIWJqYfbrpAvuLwskCvMYuWiFJUCIUFaxTojiSoHRkbZnNCcsQLgURCqvBGqugwtWRMcclSGZmudrieFkaAhTsWyhMVrgcXpnluAMJKOFQeUgEmnIvhAqxNKDdjjQlIxjFbbjfltHJhsUVWviKnrqRIcDeCoPrNAUEUphmnWyfUrcomRVLlXeFqESExYaJAXGEXojdJVqOycqwxaNVfJUIanptTBEYZnAuLtYZwTPaBEeqZOClMFGcmxLthNhVebhCfpXTfKTTWJCIhLGUMTxTTeNmsApYwONNKDJbOSMtFfYAHNagMcjlYHutXMFRWEcUwswUDUGfZbnXeTHxrcWjicWjXuohIZfaljaNiLKrWDktYmXjGGvnRDxJgUTEAitGKchaOBvoCXLCGuXEGTnmaNphwZSaCVwZXmMgEJsxmrHlFntpZNwFktuUuZjVICCVgHwjeYiHZVNHTtvvotEPHbntXCqKbHaiIFsvIovtepyflCoerHfkCZoQvwDHsEgiMTIIcxjZHgvaLqZcAGdPisYnTmewjZcnSqKHDDroofENPemYNRjpwrWVxdaaxEXZOHEAPncRalNJQMYuoVTKDXihjgjKwNiBxrUHSYqHqJJlfLiGbTLZNTbDDPNrskGEgaaVqwyNIcZiqUMEjIjsRsOvwxqYURocvpZrKHYerXlPqQQyIpDhTmxKMPCJwyyOtMLcSxNGRXmdkgYsJKueyeuSYiEhnBNDfEkPZXKCkVCDyHCkTaWPAJQcffjKHXkLMBcIqwTpBilgGiKNUEaDYDMYdUtQbaSvlXQKLOoKkMntnWckgTvOxvXmuvQPAFISFnyrbeutfKIQaNtMoYDAvatIsxtyqUsWdpiyAhrZwbfhWtyqBZuvLRXXKCjeXYsAWrsLnlXZORbKSHYRlZrTrvhYvXPRflDXgZLIptNZbkuFknROjweZWxCkmTpNLTQnPfjeZspxGGNZskhbUgYJiEdZWoJTrOTsfTihPcjIZSxdpVAmxNsFJmNWUGscdvabtEZWbVFFGHGdvLRgspNDPHXIjQDMcTwFoJhIjRVvVrswpPBBnWQRBChkfpmDAMkAJsYYsGwdikqRCVHpRnBYqHjOTGyfZcftiYLqtOyaBhYknNFgaOXdQwjDvFjAxeDNfDluLZGPdQaJLFaINsHLGZkeQwuMUdxYGQOORAVGAvsnxNcDYghNMTeoviPPxBOgJfHgLSgVYTNkxfHBdKZwKydUsnFycOjfSPNAxTbykjipZnaVXjDYBTfGUjsTuOYFMETJqFbfNvQxvnjbvHqbuTQHGHWadxkBKAvXDHLkcfvUOGdKgNEKvDxMIOqIqHtqYihkEamyiodScxYLQUQySNJdxygvVwXRtZqAvpumaRPvMSeRTtbiKYyGPvWfbngkaLmTLyuyXcNlXRVriAyLqYCmbHIXkPLnqsPWBiEMLTFdawdcZXuqUxHLARLEPKHQitSdSNiTbnmjZQHNVjLGtaTkVeviWZiABLIBHAgxHVqsbbxVLXqRZdlrdpsQQGbHSgEfZoWZpxvDJLdnExKgwRlZlnITGPBUVClvyLDYdvEkpIHBqGGCRaoGYBXAFYAfYlX",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4114",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "requesterName",
+							"attack": "HEiibynkxrWLoQknOfahAnZghOikGVKEmSeRhgjtahnPGGCXYTsBYtSFpnbDJUTqJcxJjGDRAAFyTFVVpWvLKGyJNOVoJmlGGUuYdCiwwYoZLMfUYtryDkjoqZIIBJhPZSyhcjbsmPVJxyljAilTrvhLExrRloGNyZMSMClGEvVWsgUdbCAKKvvxXktXpLjtOmXrOVZGsECtsJYZtPiXpaiSvDJWwTiobXLgbWmFDVaqmxAFFnCvcZpdrZMpaXKNaptQSqhyqYpdHZJnZPSLTAwvaqnvCGsNswxoSEHPEmRahYPcrSkYZDaEYLqGtJqrXOvBtKUBJtjdPQSTxoJVOQpwywuwtITrByvPUCDdFkHbUAbpWfVFownMDFusjALhRyOaOMmSITUgbjPbFgulXHkBmCRZgnXLWZafuPpwhoTKmsQoTIghsDCDVcksgumUkXUIBbuWFkCMCXLyuZEEJJwpCCoCLFQgErlZMYxdvxMcNGuOPsPQKMPvuOgkafWMmFuwdvuMkdqSUOlBIJIQqjrtuvkluFMYhpiqUOVITMkdQvHhuiHHEpsKpekYeVIyUkWCCaGMBupSpdhZCWITCrsCVDGJwaIcmXbiovDQuAsXSIIIMgtCOMDYkxrlGvpBtrSbIlROmfPmgWgvIVijnLjuKEyyxfnXdyIBYwRHeOojTqfdvSmWcAyaDRMaTWuNaoKtgMncZSJrdURSyIWnOdXRlaKqeZRNZxeIpiaAXgNxvUQqdyaMIBqenPlpudqDvmCNjLGffEMAJeiZLFgOHTspbyrtLBaeFINPJCBNYmbtkZrKSZxotOBwnpJBhcJBsGbkuXPlqFXBVfHXVeGXyHuUwuEvqVWWwTNupffdZjpfGxxbawdqSmdZrSmSxLfoPnmTRtFfsjeyFrwWAmMpUwLGaHJbcFYLIQYkWaBUFRAQIDxMNMQCIEVsDAMoopYgKsRkjuBTlCtOmpAgtWOjsBaikhAgJJxKEEStMNRxYlyTFUJeAMGWJIjDMTqNcWVhbSBEPNJvjEvsfaMJKwHXbDuEPxlOOjXDwhrAXCepDLQKxIiBVMDfFbRQtgmnNaqHEDDHAlpLhTSsBoVBwPTPImYlxbouaykutpRmaRhKVJgTyEDwtvyfjpGCHUYWKtskeTTTrRZCPogdUQkWyQpfQWsmusxjaJyUNvPwGVLpWHdZZCTOpjPaLoAjGREqMCYtkxHOileBrKiyYJPdCbhxSlVgEagTaCDtohdJGPZqcPbpiyquCfZGNtZtBaSVDDysORpSCbCpvFQvgqLvOvvRPcZcGSLMkiuCKBmyulwNbESQAqeqPNppBwSurHngGrgddqBdlKSDTlfFtcXjPvNLVSiypoeLdBxtCfYuoTCyKeGHvppmixHaxPICBNmVwnYMARpdDjKjwboaJgcOpeGpgOrYGlgapBTBEUnwfykBLBNEtXaCUxtVNnfyCxJodWicXQxEaUcYHhDXYwcXUxZMwJlSXKucHaoVcXboNOyqWNFghQsZTkXSUCvMNRmrrmXcpwXiRcEtIZRbfCRFWSnCuPriutcnOMMoUTaTlbAPnJoYcPrlXfGjLBqpIGYAiVGpeTXrOLlxnFVEwAEECJMpPhUIxVRqdarimnGyrMPSykFGKMkeSnnRwWEFWJLedPADXFRNhOZVusvclmWxrwlVssPkErMYnNyeNVicfxDlaomSMAiZPWxVDQweYZtiKJeOGfmcaEqSBxaLjUGdoDbIMWFpphoVfbgeVVGkcyPpQhxirpsSBnMTrIfIamTsBxSpOaSSEgKPjnMEVHSgYyneHQrdNYsSDIVeyGloFlPuFNkFOVqMktgtUTaDHdTKcvIfCgUGpArGjwIXulFCqMnKyMoHLoIoYAluythjfygmYHWalYHkEtXiBhaoQlLxLVCDGPJCNRwCgshXkiUhjSPgPyAxZrLhBZjpiCDIaFJXaILXmNGRlJGUqBroAiWSMsnyYHFxFlOIpGcroaxbwkjNIEcniTsKRgyVIreYjUfiFnvhWYhhuwkucGRyOydGoUDQJWiHqZlClUqyXVpbTIwUZePxnCrBuWxXpOEeoBvmhmwwcJAwUIYw",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "4125",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "requesterRole",
+							"attack": "OHyQBBrSCaejIXxmdGokWpXWiigooRjoneJYGRJnGinklxBihfJSLoEYnrENcLIFsfDjnimyEshscmTTujfHSRsgJCeoLpoIPBdDwmOQSYVxdWlreWRLxyNAWDdZKobGItHpLnVmRhmJIIMqYRJOFGLUPyGDCywaSMbbKInIBBhfGAvgvKQGBhXSFuApwQHRwaebmRwkhhLNEgSXEjVMvnAyeQFXmEXxjJEUanyQdNYxEsojcMARlsJfdDLnqhmyUWUIXkAwPDdLLqLjjqePaqYAyqTZkOHbAfocVOTEMVAadxBPAPYAuHEEsVduXkuvwtCHncxKZpieTUgFwuxSyEmAODpNPbCfxGmShioDEiQEifwJkpcvHlQsjJjxeTIPGdXBURWDtZxfWrUaRcBQlmBDGuNYyOkjjKKRJCvQnKALlykUsUOVefPNpMCXxADnmXPokelABmXAYHcEicobhvAladtFTTIDHNTPCUZgBPCXiWrjZHojfhFLUTlGaliGSnxkNUgVRaRVrnaGrZNoOnqQBRDXeGMnvCAdDAnGrLdXUpPqreIBCTaCIWopiTdSkTcUhKVxxZumnJEjFbCivndDkyimMaXIqCQhRmKuGBgnbClkCrRSxPhgHRqKSNpuJLTIwfGIHlWURvIDUDsgqotaTPhZPVIxIlyxJdqWAbNIqKQxUIkHohpvbExgnstqZeDIbDiDMgtOYEEnakqUCjZSsiNHJJeYCuRGZQayFrKdihKSgTaMdLsGBEowqQfWBJnZQcBUuxksLHojkqguLnIDgZKiFPtKUPeaTfqjgoxYWMVsfhDRdqUSUZKvpiygvlBTxtgxybQmGuBnrGUUkiFptIDTPNkmMOWhCPKhNBpPeTAvseLtQDIfoMPPVZpMUXUNBPJJxchNxjcNqcQoHGPlWpmGwyMjIvkNJdSYWVbAngMovyCwqgAmvwpKaRvSqhKgbUQjAUojJZPvHKvyILnmduMswFJJrbmHLSQhPNMeFBFGfUujEyKoHlhSsLqQdYsSNPLCcNHAQwQDiVTgUwxsLqsIUBerQbyWYqnIVKOrpCOagjATVGWWDigXZYWommQQCpyusWUNpNQJPulLfJMnumACeJvSWxqBGmMCYtVywJjGaFbhWZHpBtkjNeNtiISooToiEwaIUdKZkfyeuErZyfMPAfbMtCTDHeGJeYWSeBYkHCRqNDBVWlJZGjeJddULwCwaxQDitXKYPcjQxhIUpLGdhXKjJMFeMHygFNBCIEkZYmwKYjWGhhDOYBepYPVxOoMTUUYUXYQNXNhwXuJcdUvGOucmnTuWiqloXxxPlyuxFefeOblJIBdwGtFIBycBhXHfYvwWjfsgXCUSbyXlEZEMRjDkBkGwZfFQAAXGwqDIhYUrOniuFnRxlKNxUnUnAJyKptQNvITrIjqcLleydumcFFJdowIAUgCbpkvRnRWsQXoSlJrxNsQawMICTEiUIVLWVmSqONbphCeByCZrjKJQOTnqVPoNWnHONqmMIWwJgBjUNDLMvhNCwqVlNqjwequumxthTfKNqcSYGqNkcpCPBcgjZUxMrnMLpOENCkKlvCUsMOOHifmNjKddoatNdBnlQRCwoHlvgJWMxNIOVRLfSbxyujShooRgwDqFrXNLLZfTaabwDYasjLerJbKYBLWsiIfSTDwTjxbjfsatmfMbRomfddBuSUlTXFyHenvaJVJaRsFeEWBWsYyKASYGswmqtsXCxhZQTqcGdQWkpnCJeqtZiCJojUsSWuFrhxIdZjVsQUfaGYqMHowPlEHlbxtHkloaemXYaJZIcUvVXgGwxyEnAkAoQSQxUvNeTGXyZfxQJtpNunlOCsEfIELpbulpcsFrfKLpYAwjNXeXXXRuHFvnYFFxtuLBMFkAqfBiXCeTamwnLMyVkmGowhisetlVmIDeDeIhXwqKDsvQCKarrFhUmkuUEucQMNPqLjPpvCuGHeNUvsFVFwSEtaVUwQExcNQZRUPZiEBOqLBRUlcFAvcWNIJVBPulVZmAnwPvCMPypNboYxvoatZPvrwKIgoFNjuSZtLncaRDNqNOxAjfuGSEiPmRXtyKkWNataDGhdci",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						}
+					],
+					"count": "11",
+					"systemic": false,
+					"solution": "<p>Rewrite the background program using proper return length checking. This will require a recompile of the background executable.</p>",
+					"otherinfo": "<p>Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.</p>",
+					"reference": "<p>https://community.owasp.org/attacks/Buffer_overflow_attack</p>",
+					"cweid": "120",
+					"wascid": "7",
+					"sourceid": "6786"
+				},
+				{
+					"pluginid": "30002",
+					"alertRef": "30002",
+					"alert": "Format String Error",
+					"name": "Format String Error",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>A Format String error occurs when the submitted data of an input string is evaluated as a command by the application.</p>",
+					"instances":[ 
+						{
+							"id": "4242",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "courseId",
+							"attack": "ZAP%x%x%x%x%x%x%x%x%x%x\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a /%s and /%x."
+						},
+						{
+							"id": "4232",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "departmentProgram",
+							"attack": "ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a Microsoft format string error."
+						},
+						{
+							"id": "4257",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "labId",
+							"attack": "ZAP%x%x%x%x%x%x%x%x%x%x\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a /%s and /%x."
+						},
+						{
+							"id": "4226",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "courseId",
+							"attack": "ZAP%x%x%x%x%x%x%x%x%x%x\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a /%s and /%x."
+						},
+						{
+							"id": "4243",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "labId",
+							"attack": "ZAP%x%x%x%x%x%x%x%x%x%x\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a /%s and /%x."
+						},
+						{
+							"id": "4209",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "requesterRole",
+							"attack": "ZAP%x%x%x%x%x%x%x%x%x%x\n",
+							"evidence": "",
+							"otherinfo": "Potential Format String Error. The script closed the connection on a /%s and /%x."
+						}
+					],
+					"count": "6",
+					"systemic": false,
+					"solution": "<p>Rewrite the background program using proper deletion of bad character strings. This will require a recompile of the background executable.</p>",
+					"otherinfo": "<p>Potential Format String Error. The script closed the connection on a /%s and /%x.</p>",
+					"reference": "<p>https://community.owasp.org/attacks/Format_string_attack</p>",
+					"cweid": "134",
+					"wascid": "6",
+					"sourceid": "6917"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "4676",
+							"uri": "http://localhost:8081/api/v1/assets?status=AVAILABLE&category=LAPTOP&departmentProgram=%00&courseId=CS763-F26&labId=LAB-SEC&q=laptop&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets (category,courseId,departmentProgram,labId,page,q,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "4704",
+							"uri": "http://localhost:8081/api/v1/assets/tickets?status=PENDING&courseId=%00&labId=LAB-SEC&projectName=DAST+run&assetId=fdbb3c91-65ac-409c-9346-db0c290d2848&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets (assetId,courseId,labId,page,projectName,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "652",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "554",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "7660"
+				},
+				{
+					"pluginid": "90004",
+					"alertRef": "90004-1",
+					"alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
+					"instances":[ 
+						{
+							"id": "141",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"method": "DELETE",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "134",
+							"uri": "http://localhost:8081/actuator/health",
+							"nodeName": "http:\/\/localhost:8081\/actuator\/health",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "135",
+							"uri": "http://localhost:8081/api/v1/assets?status=AVAILABLE&category=LAPTOP&departmentProgram=MET-CS&courseId=CS763-F26&labId=LAB-SEC&q=laptop&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets (category,courseId,departmentProgram,labId,page,q,size,status)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "132",
+							"uri": "http://localhost:8081/api/v1/assets/allocations?courseId=CS763-F26&labId=LAB-SEC",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/allocations (courseId,labId)",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "133",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
+					"cweid": "693",
+					"wascid": "14",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "122",
+							"uri": "http://localhost:8081/actuator/health",
+							"nodeName": "http:\/\/localhost:8081\/actuator\/health",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "120",
+							"uri": "http://localhost:8081/api/v1/assets?status=AVAILABLE&category=LAPTOP&departmentProgram=MET-CS&courseId=CS763-F26&labId=LAB-SEC&q=laptop&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets (category,courseId,departmentProgram,labId,page,q,size,status)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "121",
+							"uri": "http://localhost:8081/api/v1/assets/allocations?courseId=CS763-F26&labId=LAB-SEC",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/allocations (courseId,labId)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "149",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "116",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://community.owasp.org/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "4083",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4091",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3016",
+							"uri": "http://localhost:8081/computeMetadata/v1/",
+							"nodeName": "http:\/\/localhost:8081\/computeMetadata\/v1\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2997",
+							"uri": "http://localhost:8081/latest/meta-data/",
+							"nodeName": "http:\/\/localhost:8081\/latest\/meta-data\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3058",
+							"uri": "http://localhost:8081/metadata/instance",
+							"nodeName": "http:\/\/localhost:8081\/metadata\/instance",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3062",
+							"uri": "http://localhost:8081/metadata/v1",
+							"nodeName": "http:\/\/localhost:8081\/metadata\/v1",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3027",
+							"uri": "http://localhost:8081/opc/v1/instance/",
+							"nodeName": "http:\/\/localhost:8081\/opc\/v1\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3038",
+							"uri": "http://localhost:8081/opc/v2/instance/",
+							"nodeName": "http:\/\/localhost:8081\/opc\/v2\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3068",
+							"uri": "http://localhost:8081/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/localhost:8081\/openstack\/latest\/meta_data.json",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://localhost:8081",
+							"nodeName": "http:\/\/localhost:8081",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4092",
+							"uri": "http://localhost:8081/",
+							"nodeName": "http:\/\/localhost:8081\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://localhost:8081/4587137730577906012",
+							"nodeName": "http:\/\/localhost:8081\/4587137730577906012",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4095",
+							"uri": "http://localhost:8081/actuator/",
+							"nodeName": "http:\/\/localhost:8081\/actuator\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:8081/actuator/5542076506587494112",
+							"nodeName": "http:\/\/localhost:8081\/actuator\/5542076506587494112",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://localhost:8081/api",
+							"nodeName": "http:\/\/localhost:8081\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4094",
+							"uri": "http://localhost:8081/api/",
+							"nodeName": "http:\/\/localhost:8081\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:8081/api/3968722357670012725",
+							"nodeName": "http:\/\/localhost:8081\/api\/3968722357670012725",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://localhost:8081/api/v1",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4097",
+							"uri": "http://localhost:8081/api/v1/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://localhost:8081/api/v1/3175462224383609650",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/3175462224383609650",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "76",
+							"uri": "http://localhost:8081/api/v1/assets?status=http%3A%2F%2Fwww.google.com%2F&category=LAPTOP&departmentProgram=MET-CS&courseId=CS763-F26&labId=LAB-SEC&q=laptop&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets (category,courseId,departmentProgram,labId,page,q,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4098",
+							"uri": "http://localhost:8081/api/v1/assets/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://localhost:8081/api/v1/assets/7603688023872195483",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/7603688023872195483",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4711",
+							"uri": "http://localhost:8081/api/v1/assets/actuator/health",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4099",
+							"uri": "http://localhost:8081/api/v1/assets/allocations/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/allocations\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4100",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/1313709708215939094",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/1313709708215939094",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://localhost:8081/api/v1/assets/tickets?status=http%3A%2F%2Fwww.google.com%2F&courseId=CS763-F26&labId=LAB-SEC&projectName=DAST+run&assetId=fdbb3c91-65ac-409c-9346-db0c290d2848&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets (assetId,courseId,labId,page,projectName,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4101",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/6092479572674599665",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/6092479572674599665",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4102",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/684542247180657955",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/684542247180657955",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4086",
+							"uri": "http://localhost:8081/api/v1/assets/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/ ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/return",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/return ()({allocationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/return",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/return ()({allocationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4088",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/return/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/return\/ ()({allocationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "361",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4087",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/ ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/allocate",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/allocate ()({allocatedBy})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4084",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/allocate/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/allocate\/ ()({allocatedBy})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848 ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848 ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4090",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/ ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "280",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4089",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d/",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d\/ ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						}
+					],
+					"count": "47",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "6721"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "140",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "DELETE ",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://localhost:8081/api/v1/assets/tickets/7fb1551f-c353-4a06-82dc-88ea24607c9d",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets\/7fb1551f-c353-4a06-82dc-88ea24607c9d",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "DELETE ",
+							"otherinfo": ""
+						},
+						{
+							"id": "127",
+							"uri": "http://localhost:8081/api/v1/assets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "201",
+							"otherinfo": ""
+						},
+						{
+							"id": "172",
+							"uri": "http://localhost:8081/api/v1/assets/tickets",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/tickets ()({requesterName,requesterRole,courseId,labId,projectName,justification,items:[{assetId,quantity,voucherAmount}],status,reviewedBy,reviewNote})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "201",
+							"otherinfo": ""
+						},
+						{
+							"id": "160",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848 ()({name,category,totalStock,availableStock,status,departmentProgram,courseId,labId,voucherBalance,licenseKey,maxCheckoutDays})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-3",
+					"alert": "Storable and Cacheable Content",
+					"name": "Storable and Cacheable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where \"shared\" caching servers such as \"proxy\" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.</p>",
+					"instances":[ 
+						{
+							"id": "126",
+							"uri": "http://localhost:8081/actuator/health",
+							"nodeName": "http:\/\/localhost:8081\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "129",
+							"uri": "http://localhost:8081/api/v1/assets?status=AVAILABLE&category=LAPTOP&departmentProgram=MET-CS&courseId=CS763-F26&labId=LAB-SEC&q=laptop&page=0&size=20",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets (category,courseId,departmentProgram,labId,page,q,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "128",
+							"uri": "http://localhost:8081/api/v1/assets/allocations?courseId=CS763-F26&labId=LAB-SEC",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/allocations (courseId,labId)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "153",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						},
+						{
+							"id": "155",
+							"uri": "http://localhost:8081/api/v1/assets/fdbb3c91-65ac-409c-9346-db0c290d2848/return",
+							"nodeName": "http:\/\/localhost:8081\/api\/v1\/assets\/fdbb3c91-65ac-409c-9346-db0c290d2848\/return ()({allocationId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content being stored and retrieved from the cache by another user:</p><p>Cache-Control: no-cache, no-store, must-revalidate, private</p><p>Pragma: no-cache</p><p>Expires: 0</p><p>This configuration directs both HTTP 1.0 and HTTP 1.1 compliant caching servers to not store the response, and to not retrieve the response (without validation) from the cache, in response to a similar request.</p>",
+					"otherinfo": "<p>In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.</p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "1"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

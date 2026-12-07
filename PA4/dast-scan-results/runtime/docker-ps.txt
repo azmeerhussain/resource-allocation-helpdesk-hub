@@ -1,0 +1,6 @@
+NAMES                       IMAGE                       STATUS                    PORTS
+pa4-secure-app-1            helpdesk-secure:local       Up 10 seconds (healthy)   127.0.0.1:8082->8080/tcp
+pa4-secure-db-1             postgres:16-alpine          Up 32 seconds (healthy)   5432/tcp
+pa4-secure-token-issuer-1   pa4-secure-token-issuer     Up 32 seconds (healthy)   127.0.0.1:9000->9000/tcp
+pa4-naive-app-1             helpdesk-functional:local   Up 38 seconds (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+pa4-naive-db-1              postgres:16-alpine          Up 44 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
