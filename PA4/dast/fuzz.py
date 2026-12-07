@@ -30,8 +30,10 @@ def call(method, path, body=None, token="", raw=None):
         return 599, repr(e)[:200]
 
 # --- real IDs to attack
-s, b = call("GET", "/api/v1/assets?category=LAPTOP", token=faculty or admin)
-asset = json.loads(b)[0]["id"]
+# (ZAP's active scan may have deleted the seeded assets, so the fuzzer creates its own)
+s, b = call("POST", "/api/v1/assets", {"name": "fuzz target", "category": "HARDWARE", "totalStock": 50,
+            "availableStock": 50, "departmentProgram": "MET-CS", "courseId": "CS763-F26", "maxCheckoutDays": 7}, token=admin)
+asset = json.loads(b)["id"]
 s, b = call("POST", "/api/v1/assets/tickets", {"requesterName": "fuzz", "courseId": "CS763-F26",
             "items": [{"assetId": asset, "quantity": 1}]}, token=faculty)
 ticket = json.loads(b).get("id", "00000000-0000-0000-0000-000000000000")
