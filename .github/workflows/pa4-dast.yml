@@ -63,6 +63,14 @@ jobs:
           echo "::add-mask::$TOKEN"
           OUT="$OUT/zap-secure-faculty" bash PA4/dast/run-zap.sh secure-faculty http://localhost:8082 "$TOKEN"
 
+      - name: API boundary fuzzer - naive and secure
+        run: |
+          python3 PA4/dast/fuzz.py naive http://localhost:8081 "$OUT/fuzz-naive" | tee "$OUT/fuzz-naive.txt"
+          tok() { curl -fsS -X POST http://localhost:9000/token -d "sub=$1&roles=$2&ttl=3600" | python3 -c 'import sys,json;print(json.load(sys.stdin)["access_token"])'; }
+          A=$(tok fuzz-admin admin); F=$(tok fuzz-faculty faculty_instructor)
+          echo "::add-mask::$A"; echo "::add-mask::$F"
+          python3 PA4/dast/fuzz.py secure http://localhost:8082 "$OUT/fuzz-secure" "$A" "$F" | tee "$OUT/fuzz-secure.txt"
+
       - name: Collect app logs and stop
         if: always()
         run: |
