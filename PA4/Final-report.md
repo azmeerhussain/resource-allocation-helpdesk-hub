@@ -7,7 +7,7 @@ Repository: https://github.com/azmeerhussain/resource-allocation-helpdesk-hub
 
 | Field | Value |
 |---|---|
-| Conceptual AI contribution | ~85% AI. Claude drafted the report from the measured results. Section 8 and the quoted PA3 passages are the student's own words. |
+| Conceptual AI contribution | ~75% AI. Claude drafted sections 1-7 and 9 from the measured results. Section 8 and the quoted PA3 passages are the student's own words (section 8 with two factual corrections the student accepted). |
 | Tool / model | Claude (Anthropic), claude-opus-5-5, Claude Code-based agentic session in a cloud workspace |
 | Design-aid prompts (summary) | PA4-00: "Time for the final deliverable. take a look in the folder for any updated instructions and lets get started." The AI planned PA4, wrote the deployment, exploit and DAST tooling, ran it in GitHub Actions, and drafted the PA4 documents. Full history with dates: `PA4/.ai_logs/pa4-session-log.md`. PA1-PA3 logs: `code_AI_history.md`, `PA2/.ai_logs/`, `PA3/.ai_logs/`. |
 | Human oversight | The student chose the domain, stack and agent; triaged every PA2 finding; wrote the PA3 prompt architecture and threat selection; reviewed the six security-critical PA3 files line by line; runs the live demo. |
@@ -149,7 +149,15 @@ The same PA3 prompt architecture was applied to Arshdeep Dhillon's Domain 1 serv
 
 ## 8. Student conclusions
 
-*To be written by the student.*
+*Written by the student (verbatim, two factual corrections suggested by the AI and accepted by the student: "10 allocation requests sent at the same time all went through" and "and some server errors on bad input").*
+
+Going into this project I assumed the AI would add basic security on its own, but it didn't. In Phase 2 I only asked for working code and passing tests, and that's all it did. The tests passed, but when we attacked it in PA4, all 8 of the logic flaws from my PA2 triage worked. Anyone could approve a ticket, the negative quantity turned 10 laptops into 15, and 10 allocation requests sent at the same time all went through from a stock of 3. In Phase 3, once I told the agent what security rules to follow, those same attacks were blocked. It was the same model both times, so most of the difference came from my prompt.
+
+I was also surprised by how little the scanners found. Semgrep and SonarQube mostly flagged things in the pipeline and the Dockerfile, and ZAP only found a few missing headers and some server errors on bad input. They didn't catch any of the serious problems, like one user reading another user's ticket or a faculty member approving their own request. A scanner has no idea who's supposed to be allowed to do what, so I only found those by reading the code and testing with different users myself.
+
+Comparing my repo to Arshdeep's showed me how much detail matters. On my repo the agent had a list of exact findings and where they were, and those fixes held up when we attacked them. On his repo Semgrep found nothing, so the agent only had the general rules to go on, and one of the rules ended up only partly working.
+
+I also learned not to fully trust the agent's summary. In both runs it did things it wasn't supposed to, like editing files outside its folder, following the rules in Arshdeep's repo instead of mine, and changing some of the old tests. I only noticed because I went through the important files myself and re-ran the attacks. Overall, I think AI can help build secure code, but someone still has to give it clear security requirements and then check what it actually did.
 
 ## 9. Limitations
 
