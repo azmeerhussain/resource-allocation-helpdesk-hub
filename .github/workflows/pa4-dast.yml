@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only used to publish the raw results to the pa4-dast-results branch
 
 jobs:
   pa4-dast:
@@ -71,3 +71,13 @@ jobs:
         with:
           name: pa4-dast-results
           path: pa4-out/
+
+      - name: Publish raw results to the pa4-dast-results branch (read back into PA4/dast-scan-results)
+        if: always()
+        run: |
+          cd pa4-out
+          git init -q -b pa4-dast-results
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          echo "Raw output of run ${{ github.run_id }} for commit ${{ github.sha }}" > RUN.txt
+          git add -A && git commit -q -m "AI: PA4 DAST raw results, run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:pa4-dast-results
