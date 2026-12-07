@@ -6,7 +6,7 @@
 > **AI Usage Log (this document)**
 > | Field | Value |
 > |---|---|
-> | Conceptual AI contribution | ~70% AI. Claude compiled sections 1-3 from the measured results. Section 4 and the closing reflection are the student's own words: his PA3 cross-service analysis and his PA4 conclusions, the latter with two factual corrections he accepted. Section 5: see the note in that section. |
+> | Conceptual AI contribution | ~60% AI. Claude compiled sections 1-3 from the measured results (the student reviewed section 3.2's root-cause analysis and accepted it). Section 4's analysis, section 5 and the closing reflection are the student's own words, with small factual corrections he accepted, each noted in place. |
 > | Tool / model | Claude (Anthropic), claude-opus-5-5, Claude Code-based agentic session |
 > | Prompt summary | PA4-00: "Time for the final deliverable ... lets get started"; PA4-05: restructure to the released template. Full history: `PA4/.ai_logs/pa4-session-log.md`. |
 
@@ -171,7 +171,16 @@ The student's PA4 reflection:
 
 ## 5. Architectural Recommendations for Autonomous DevSecOps
 
-SECTION5_BODY
+*Written by the student (verbatim, with one accuracy correction suggested by the AI and accepted by the student: "by reading the code and testing with" in Guardrail 2).*
+
+**Guardrail 1: Always put the security requirements in the prompt.**
+In Phase 2, I only asked the agent for working code, so it didn't add any security, and all 8 of the logic flaws could be exploited. In Phase 3, I told it exactly what to do: only accept RS256 tokens, check who owns each record, put limits on every input and lock rows during allocation. Those were the fixes that held up when we attacked them. I think every prompt should have a security section that says who's allowed to do what, what valid input looks like and how sensitive data gets stored. Otherwise the agent just takes the easiest route.
+
+**Guardrail 2: The pipeline needs abuse-case tests, not just scanners.**
+None of the scanners caught the serious problems. Semgrep, SonarQube and ZAP all missed things like one user reading another user's ticket, because the app just returns a normal 200 and the scanner doesn't know anything is wrong. I only found them by reading the code and testing with different users, fake tokens, negative numbers and requests sent at the same time. Tests like these should run in CI on every change and block the merge if they fail. A clean scan doesn't mean the code is secure.
+
+**Guardrail 3: Limit what the agent can touch, and have a person check the important parts.**
+In both of my measured runs, the agent did things it wasn't supposed to. It edited files outside its folder, changed some old tests, followed the rules in Arshdeep's repo instead of my prompt and skipped something the brief required. The agent should only be able to write to the folders it's given, it shouldn't change existing tests without someone approving it, and my prompt should always come before any instructions sitting in the repo. Anything to do with login, access control or encryption should also get a human review before it's merged, like I did with the six main security files in PA3.
 
 ---
 
