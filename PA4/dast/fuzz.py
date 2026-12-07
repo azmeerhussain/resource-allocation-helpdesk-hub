@@ -23,9 +23,9 @@ def call(method, path, body=None, token="", raw=None):
     rq = urllib.request.Request(base + path, data=data, method=method, headers=h)
     try:
         with urllib.request.urlopen(rq, timeout=30) as r:
-            return r.status, r.read()[:300].decode("utf-8", "replace")
+            return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        return e.code, e.read()[:300].decode("utf-8", "replace")
+        return e.code, e.read().decode("utf-8", "replace")
     except Exception as e:  # connection reset etc. counts as a crash
         return 599, repr(e)[:200]
 
