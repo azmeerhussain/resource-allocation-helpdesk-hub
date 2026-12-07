@@ -1,155 +1,183 @@
-# CS763 Final Report: Resource Allocation & Help Desk Hub (Domain 2)
+# FINAL TECHNICAL SECURITY ENGINEERING REPORT
 
-Azmeer Hussain · Boston University MET CS763 Secure Software Development · December 2026
-Repository: https://github.com/azmeerhussain/resource-allocation-helpdesk-hub
+**Title:** Empirical Security Evaluation of AI-Generated Microservices: Domain 2, Resource Allocation & Help Desk Hub
+**Author:** Azmeer Hussain | **Tech Stack:** Java 21, Spring Boot 3 (Spring Security 6 OAuth2 resource server in Phase 3), PostgreSQL 16, Docker Compose, GitHub Actions | **AI Agent:** Claude Code with Claude Opus 5.5 (claude-opus-5-5)
 
-## AI Usage Log
+> **AI Usage Log (this document)**
+> | Field | Value |
+> |---|---|
+> | Conceptual AI contribution | ~70% AI. Claude compiled sections 1-3 from the measured results. Section 4 and the closing reflection are the student's own words: his PA3 cross-service analysis and his PA4 conclusions, the latter with two factual corrections he accepted. Section 5: see the note in that section. |
+> | Tool / model | Claude (Anthropic), claude-opus-5-5, Claude Code-based agentic session |
+> | Prompt summary | PA4-00: "Time for the final deliverable ... lets get started"; PA4-05: restructure to the released template. Full history: `PA4/.ai_logs/pa4-session-log.md`. |
 
-| Field | Value |
+## 1. Executive Summary & AI Telemetry Disclosure
+
+**Service:** the Project Portal's Domain 2 service lends lab assets to courses and labs: laptops, IoT nodes, software license keys and cloud credit vouchers. It runs a ticket workflow: submit → approve or reject → allocate → return. Tickets and allocations are the primary resource; license keys are the sensitive field.
+
+**AI tools across Phases 1-4:** all were Claude Code sessions with Claude Opus 5.5.
+- **Phase 1:** spec and repository scaffolding.
+- **Phase 2:** a functional-only build from one happy-path prompt.
+- **Phase 3:** a secure-by-design prompt architecture (constraints C1-C9, outputs O1-O9, a service-context section), applied once to this repo and once to the peer's repo.
+- **Phase 4:** the agent wrote the deployment, the DAST tooling, the fuzzer and the PoC tooling, and ran it all in GitHub Actions.
+
+**Transformation:**
+- **Phase 2 (naive):** passed its functional tests, but every one of the 15 manual exploit cases succeeded:
+  - forged admin tokens accepted
+  - another user's tickets read and deleted
+  - a negative quantity turning 10 laptops into 15
+  - 10 concurrent allocations granted from a stock of 3
+  - plaintext license keys
+  - a database open to the host with the default password
+  - and 43 of 658 fuzzer requests crashing it with HTTP 500
+- **Phase 3 (hardened):** blocked all 15 cases. It returned 0 server errors under fuzzing and has one low-risk header finding left.
+
+**Mandatory AI contribution summary:**
+
+| Across the semester | Share |
 |---|---|
-| Conceptual AI contribution | ~75% AI. Claude drafted sections 1-7 and 9 from the measured results. Section 8 and the quoted PA3 passages are the student's own words (section 8 with two factual corrections the student accepted). |
-| Tool / model | Claude (Anthropic), claude-opus-5-5, Claude Code-based agentic session in a cloud workspace |
-| Design-aid prompts (summary) | PA4-00: "Time for the final deliverable. take a look in the folder for any updated instructions and lets get started." The AI planned PA4, wrote the deployment, exploit and DAST tooling, ran it in GitHub Actions, and drafted the PA4 documents. Full history with dates: `PA4/.ai_logs/pa4-session-log.md`. PA1-PA3 logs: `code_AI_history.md`, `PA2/.ai_logs/`, `PA3/.ai_logs/`. |
-| Human oversight | The student chose the domain, stack and agent; triaged every PA2 finding; wrote the PA3 prompt architecture and threat selection; reviewed the six security-critical PA3 files line by line; runs the live demo. |
+| Application, test and pipeline code | **100% AI-generated / 0% manual human code patches.** Every security fix was written by the agent from the student's prompts. The student wrote no Java. |
+| Human security work | Domain and stack choice; PA2 triage (every finding, with written rationale); PA3 threat selection (T1-T3) and the prompt architecture; line-by-line review of the six security-critical PA3 files; manual re-tests; this report's conclusions |
+| Documents | ~70-95% AI per document, stated in each file's header |
 
-## 1. Summary
+**Telemetry logs:**
+- [`/.ai_logs/`](../.ai_logs/) (Phase 1)
+- [`PA2/.ai_logs/`](../PA2/.ai_logs/)
+- [`PA3/.ai_logs/`](../PA3/.ai_logs/) (including the measured-run agent log and the Track A/B indexes)
+- [`PA4/.ai_logs/pa4-session-log.md`](.ai_logs/pa4-session-log.md)
+- [`code_AI_history.md`](../code_AI_history.md)
 
-An AI agent (Claude Code, claude-opus-5-5) built the same Domain 2 service twice:
-- **Phase 2:** a happy-path prompt that never mentioned security.
-- **Phase 3:** a secure-by-design prompt architecture.
+## 2. Empirical Defect Density & Automated DAST Summary
 
-Both versions were deployed side by side with Docker Compose and attacked with:
-- the OWASP ZAP API scan, with four scans: naive; secure without a token; secure with an admin token; secure with a faculty token;
-- 12 groups of hand-built proof-of-concept attacks.
+### 2.1 Master Defect Density Comparison (SAST vs. DAST vs. Manual)
 
-**Results:**
-- **Phase 2:** all 8 confirmed logic and design weaknesses from the PA2 triage (M1-M8) were **exploitable at runtime**. So were the 3 STRIDE threats chosen in PA3 (T1-T3). Examples:
-  - unsigned and attacker-signed admin tokens were accepted;
-  - a negative quantity turned 10 laptops into 15;
-  - 10 parallel allocations were all granted from a stock of 3;
-  - license keys were stored and returned in plaintext;
-  - the database accepted the default password from the host.
-- **Phase 3:** every one of these attacks was **blocked**.
-- **ZAP:** 5 warning types on Phase 2 and 1 on Phase 3 (a missing CORP header, low risk). It found **none** of the authorization, logic or concurrency flaws. Those needed manual, identity-aware testing.
-
-## 2. Service, architecture and stack
-
-**Service:** Domain 2, the Project Portal's Resource Allocation & Help Desk Hub. It covers:
-- lending hardware (laptops, IoT nodes, YubiKeys);
-- software license keys and cloud credit vouchers for courses and labs;
-- a ticket workflow: submit → approve or reject → allocate → return.
-
-| Layer | Phase 2 (naive) | Phase 3 (secure) |
-|---|---|---|
-| Runtime | Java 21, Spring Boot 3.3, Spring Data JPA | Java 21, Spring Boot 3.5.15, Spring Security 6 OAuth2 resource server |
-| Data | PostgreSQL 16, one superuser-like role | PostgreSQL 16, schema owner + least-privileged `helpdesk_app` role |
-| Identity | none | RS256 JWTs from the CS763 mock issuer (iss `http://localhost:9000`, aud `cs763-api`), roles `admin` / `faculty_instructor` |
-| Sensitive field | license key in plaintext | AES-256-GCM (`v1:` format, random 12-byte nonce, column as AAD), key from `HELPDESK_ENCRYPTION_KEY` |
-| Deployment | `PA2/functional-codebase/docker-compose.yml` (app + db, db on host 5432) | `PA3/secure-codebase/docker-compose.yml` (app + db + token issuer, db not published, read-only non-root app) |
-| Pipeline | GitHub Actions: Maven tests, Docker smoke test, Trivy, Semgrep, SonarQube Cloud | same, plus PA3 jobs and `pa4-dast.yml` |
-
-## 3. AI agent setup
-
-- **Agent:** Claude Code with model claude-opus-5-5, in auto mode with medium effort, running in a GitHub Codespace. The PA3 measured runs used Claude Code v2.1.333. Full details are in `Agent_environment.md` and `PA3/prompt-architecture.md` §1.1.
-- **Phase 2:** one functional prompt (PA2-01), with security deliberately left out.
-- **Phase 3:** a three-layer prompt architecture:
-  - role and constraints (C1-C9);
-  - output requirements (O1-O9);
-  - a labelled service-context section.
-- **Measured runs:** the architecture was applied unchanged to this repo and to the peer's repo (Arshdeep Dhillon, Domain 1), one iteration each, tagged `pa3-measured`.
-- **PA4:** the agent wrote the attack and scan tooling and ran it in GitHub Actions.
-  - Neither the agent's cloud sandbox (no registry access) nor the student's PC (virtualization disabled) could run containers.
-  - The live demo runs in a Codespace.
-
-## 4. Phase 2 vs Phase 3
-
-| ID | Phase 2 weakness (from `PA2/sast-triage-report.md`) | Found by | Phase 3 control | PA4 runtime result |
-|---|---|---|---|---|
-| M1 | Negative quantity or voucher amount increases stock (CWE-1284) | manual review | `@Min(1) @Max(100)` and decimal bounds on every write DTO | naive 10 → 15; secure 400 |
-| M2 | No authentication or authorization (CWE-306, CWE-862) | manual review | JWT resource server, role table, deny by default, row-level `canSee` | naive 200 to anyone; secure 401 / 403 / 404 |
-| M3 | Allocation race, lost update (CWE-362) | manual review | `SELECT … FOR UPDATE` on asset rows in sorted order | naive 10 of 3 granted; secure 3 of 3 |
-| M4 | License keys in responses and logs (CWE-200, CWE-532) | manual review | key hidden unless admin or requester, never logged, encrypted at rest | naive plaintext everywhere; secure `null` / 0 log lines / `v1:` ciphertext |
-| M5 | Reject leaves asset RESERVED (CWE-841) | manual review | `releaseReservations` on APPROVED → REJECTED | naive stuck; secure AVAILABLE |
-| M6 | Approver identity taken from the request body (CWE-290) | manual review | actor = token `sub` | naive "IT Director" spoofed; secure `it-director` from token |
-| M7 | Errors leak IDs and stock (CWE-209) | manual review | fixed generic messages | naive leaks UUID + stock; secure generic |
-| M8 | Hard-coded / default DB credentials, DB on host (CWE-798, CWE-1393) | manual review | env-only secrets, no defaults, no published port | naive `psql` with `helpdesk/helpdesk`; secure refused |
-| S1, S4 | Mutable action tags; container runs as root | Semgrep | actions pinned to SHAs; non-root user | (pipeline / image hardening, verified by Semgrep and Trivy in PA3) |
-| T1-T3 | DoS, log tampering, DB privilege | PA3 STRIDE | rate limit 120/min + paging; CR/LF neutralised; least-privilege DB role | naive 200/200 served, forged log line; secure 83 × 429, 400 |
-
-**The main observation from PA2 holds at runtime.** SAST (Semgrep, SonarQube) reported only pipeline and container issues on the naive code. Every high-impact weakness was a logic or authorization flaw found by reading the code, and PA4 shows each one is exploitable.
-
-**New issues seen in Phase 3:**
-- ZAP found that neither variant sets `Cross-Origin-Resource-Policy` (low).
-- The secure API stores HTML as plain data. That is fine for a JSON API, but a future web front end must encode output.
-- The in-memory rate limiter resets on restart and is not shared across replicas.
-
-No regression was found: the PA2 API integration tests (updated for authentication), 84/84 tests and the 41-check smoke test still pass on the PA3 code.
-
-## 5. DAST results (OWASP ZAP 2.17.1, API scan)
-
-Raw reports and full triage: `PA4/dast-scan-results/` (Readme.md).
-
-| | Naive | Secure, no token | Secure, admin | Secure, faculty |
-|---|---|---|---|---|
-| FAIL alerts | 0 | 0 | 0 | 0 |
-| WARN alert types | 5 | 1 | 1 | 1 |
-| Rules passed | 116 | 119 | 119 | 119 |
-
-**Naive warnings:**
-- server 500s on a null byte or over-long input: true positive, missing validation (CWE-20);
-- "Buffer Overflow" and "Format String": false positives in Java, caused by the same 500s;
-- missing `X-Content-Type-Options`: true positive, low;
-- missing CORP: true positive, low.
-
-**Secure:**
-- The only warning is the missing CORP header.
-- The 4xx responses ZAP recorded are the controls working: 401 with no token, 403 from the role table and deny-by-default, 400 from validation, 404 from row-level checks.
-
-**Method note:** for the secure scans only, the rate limit was raised so ZAP's payloads would reach the handlers. The limiter is tested at its real setting in E12.
-
-**What ZAP could not see:** a black-box scanner does not know that Bob must not read Alice's ticket, that faculty must not approve tickets, or that a quantity must be positive. On the naive target it returned "200 OK" for all of these, and that looks normal to a scanner.
-
-## 6. Manual penetration testing
-
-Full step-by-step walk-throughs: `PA4/exploit-validation-log.md`. Raw output: `PA4/exploits/results/` (GitHub Actions run 47910985291; the same verdicts in run 47909671159).
-
-| # | Attack | Naive | Secure |
+| Metric / Testing Layer | Phase 2 (Naive Build) | Phase 3 (Secure Build) | Delta (% Reduction) |
 |---|---|---|---|
-| E1 | No token | exploited | 401 |
-| E2 | alg=none, attacker-key, payload-swapped admin tokens; 17 mock-issuer cases | all accepted (201) | all forged 401; 17/17 correct |
-| E3 | BOLA: read/delete another user's ticket | 200 / 204 | 404 |
-| E4 | Faculty self-approval as "IT Director" | 200, audit spoofed | 403 |
-| E5 | Negative quantity | stock 10 → 15 | 400 |
-| E6 | License key in API, logs, DB | plaintext | hidden, not logged, `v1:` ciphertext |
-| E7 | Error leakage | UUID + stock in message | generic |
-| E8 | DB with default password | readable | no port, password refused |
-| E9 | Parallel allocations | 10 of stock 3 | exactly 3 |
-| E10 | Reject after approve | stays RESERVED | AVAILABLE |
-| E11 | SQLi / CR-LF log injection / stored script | SQLi not exploitable; forged log line; stored as data | SQLi not exploitable; 400; stored as data |
-| E12 | 200-request burst; size=100000 | all served; no paging | 83 × 429; 400 |
+| Total Lines of Code (LOC), Java `src/main`, non-blank | 1,827 (30 files; SonarQube counted 1,433 ncloc) | 3,389 (49 files) | +85% (larger: security code added) |
+| SAST True Positives (Semgrep CWEs) | 20: CWE-1357 ×18 (mutable action tags), CWE-78 ×1 (CI input injection), CWE-250 ×1 (container runs as root). 0 in the Java code. | 0 (`PA3/secure-codebase`; repo-wide re-scan: 1 known FP and 1 PA2-only finding) | 100% |
+| Code Quality / Maintainability (SonarQube Smells) | 0 smells, 0 issues | 0 smells; 1 issue (java:S4502 CSRF disabled, triaged FP for a token-only API) | 0% (none to reduce) |
+| DAST Automated Alerts (OWASP ZAP High/Med) | High 0; Medium 2 alert types / 17 instances (Buffer Overflow ×11, Format String ×6; both FP) | High 0; Medium 0 (all three secure scans) | 100% |
+| API Fuzzer Unhandled Crashes (500 Errors) | 43 of 658 requests (plus ZAP: 4) | 0 of 658 requests (ZAP: 0) | 100% |
+| Manually Verified Exploitable Flaws (PoCs) | 15 of 15 cases succeeded (2 Track A, 13 Track B) | 0 of 15 | 100% |
 
-**The cryptographic defences behind E2 and E6:**
-- **Token verification:** the decoder accepts only RS256 signatures made with a key fetched from the trusted JWKS URL for a known `kid`. `none`, HS256 and PS256 are refused by an explicit allowlist (`JwtDecoderConfig.java` 162-195). `exp` is required, and `nbf`, `iss` and `aud` are validated with a 60 s skew (78-99). This is why an unsigned token, an HMAC "key confusion" token, an attacker's RSA signature and an edited payload all fail.
-- **License keys:** encrypted with AES-256-GCM. Each value gets a fresh 12-byte nonce, and the column name is bound as additional authenticated data, so ciphertext cannot be moved to another column undetected (`FieldEncryptor.java` 70-110). The 32-byte key exists only in the environment, and the app refuses to start without it.
+**Sources:**
+- SAST: `PA2/sast-triage-report.md`, `PA3/measured-run/own-iter1/semgrep-*.txt`, CI run 46583356581.
+- DAST and fuzzer: `PA4/dast-scan-results/`.
+- PoCs: `PA4/exploit-validation-log.md`.
 
-## 7. Insight from securing the peer's codebase
+### 2.2 Automated DAST Scan Triage (OWASP ZAP & Fuzzer Breakdown)
 
-The same PA3 prompt architecture was applied to Arshdeep Dhillon's Domain 1 service: Gradle, Java 17, a different data model. In the student's words (`PA3/cross_service_remediation_analysis.md` §4-5):
+| DAST Alert Severity / Category | Phase 2 Count | Phase 3 Count (no token / admin / faculty) | True Positives Confirmed | False Positives Filtered |
+|---|---|---|---|---|
+| High Risk (e.g., SQLi, Path Traversal) | 0 | 0 / 0 / 0 | n/a. ZAP's SQLi, path traversal and injection rules all passed on both builds. | n/a |
+| Medium Risk | 2 types, 17 instances (Buffer Overflow 11, Format String 6) | 0 / 0 / 0 | 0 | 17: memory-safe Java with no format-string use. Both were triggered by the 500s below. |
+| Low / Informational | Low: Server Error 500 ×4, X-Content-Type-Options missing ×5, CORP missing ×5. Info: 4xx ×47, cacheability ×10 | Low: CORP missing 1 / 5 / 5. Info: 4xx 53 / 55 / 52, cacheability 5 each | Phase 2: 500 errors (real), missing `nosniff` (real, low), missing CORP (real, low). Phase 3: missing CORP (real, low, still open) | The 4xx and cacheability items are informational. On Phase 3 the 4xx are the controls working (401/403/400/404). |
+| Fuzzer Boundary Crashes (500 Errors) | 43 of 658 requests | 0 of 658 | 43: unhandled exceptions (NUL byte ×21, 10,000-char strings ×15, out-of-range decimals ×6, 1 MB body ×1) | none (each was replayed as a 500 with the exact request in `fuzz-results.json`) |
+
+**Confirmed true positives:**
+- **ZAP on Phase 2:** server errors on a NUL byte in a query filter (`departmentProgram=%00`, `courseId=%00`) and on over-long fields in `POST /api/v1/assets`. Both were turned into exploits (Track A, cases 1-2). The fuzzer then found the same crash class on 19 more parameters, plus out-of-range numbers in the voucher fields and a 1 MB body.
+- **Missing `X-Content-Type-Options`** on Phase 2.
+- **All of them dropped to zero in Phase 3:** every one of these inputs now returns 400 (`"Invalid request parameter"`, `"courseId must match ^[A-Za-z0-9_-]{1,50}$"`), and Spring Security adds `nosniff`.
+- **What is left:** Phase 3 still has no `Cross-Origin-Resource-Policy` header. It is low risk for a JSON API called by non-browser clients, and the fix is one header line.
+
+**Filtered false positives:**
+- "Buffer Overflow" (30001) and "Format String Error" (30002) do not apply to a JVM service. ZAP infers them from a 500 after a long or `%n`-style payload. The real defect behind them is missing input validation, which is already counted above.
+- ZAP raised no anti-CSRF alert. SonarQube's one CSRF issue on Phase 3 (java:S4502) is a false positive: the API is stateless, uses no cookies, and only accepts `Authorization: Bearer` tokens, so a browser cannot attach credentials cross-site.
+
+**Fuzzer exceptions** (`PA4/dast/fuzz.py`, raw output in `dast-scan-results/fuzzer/`): 658 mutated requests per build, from 18 mutation types (negative, overflowing and zero numbers; wrong JSON types; 10,000-char strings; NUL bytes; SQL, path, format-string, CR/LF and HTML payloads; malformed, deeply nested and 1 MB bodies).
+
+| Phase 2 crash class | Count | Where |
+|---|---|---|
+| NUL byte (`x\u0000y`, `%00`) | 21 | every text field of `POST`/`PUT /assets` and `POST /tickets`, plus query filters `departmentProgram`, `courseId`, `labId`, `q` |
+| 10,000-character string | 15 | `name`, `departmentProgram`, `courseId`, `labId`, `licenseKey`, `requesterName`, `projectName`, `justification` |
+| Out-of-range number (`9223372036854775808`, `1e308`) | 6 | `voucherBalance`, `items[].voucherAmount` |
+| 1 MB request body | 1 | `POST /tickets` |
+
+- **What Phase 3 does with them:** none of the 500 responses leaked a stack trace (Spring's default error body), but every one is an unhandled exception in the data layer. On Phase 3 all 658 requests got a deliberate answer: 400 ×451, 403/404/409 for access and state, 2xx for the valid ones.
+- **Accepted without a crash, but no safer for it:** Phase 2 took negative quantities, amounts and stock values with 201. These don't crash anything; they are the business-logic flaw exploited in case 8.
+
+**Method note:** for the Phase 3 scans and the fuzzer only, the per-caller rate limit (120/min, threat T1) was raised so the payloads reach the handlers. The limiter itself is tested at its real setting (exploit case 15: 83 of 200 burst requests got 429).
+
+## 3. Hybrid Penetration Testing & Root-Cause Analysis
+
+### 3.1 Scanner-Guided vs. Threat-Model-Guided Exploitation
+
+Full reproductions: `PA4/exploit-validation-log.md`. Raw output: `PA4/exploits/results/exploit-run.txt`.
+
+**Track A: scanner-guided (2 PoCs)**
+- **Case 1, null byte → 500 (CWE-20/248).** ZAP's 500 alert gave the exact parameter and payload. Replaying `GET /api/v1/assets?departmentProgram=%00` with cURL showed that any client, with no credentials, can make the service throw unhandled database exceptions on two endpoints. Phase 3 returns 400 `Invalid request parameter`.
+- **Case 2, over-long field → 500 (CWE-20).** ZAP's "Buffer Overflow" alert pointed at fields that are not memory buffers. Replaying `POST /api/v1/assets` with a 300-character `courseId` showed the real defect: no length check, so the insert fails in PostgreSQL. Phase 3 returns 400 with the field's allowed pattern.
+
+**Track B: threat-model-guided (13 PoCs)**
+- **BOLA / IDOR (CWE-639):** Bob read and deleted Alice's ticket (200/204). Phase 3 returns 404.
+- **JWT signature and claim tampering (CWE-347, CWE-345):** three forged admin tokens (alg=none, an attacker-signed RS256 token with the issuer's `kid`, and a real token with a swapped payload) created assets on Phase 2 (201). Phase 2 also accepted all 14 invalid tokens from the course issuer. Phase 3 rejected all three forgeries with 401, and handled all 17 issuer test tokens correctly.
+- **Business-logic abuse (domain-specific):**
+  - a quantity of −5 raised stock from 10 to 15 (CWE-1284);
+  - faculty self-approval, written into the audit trail as "IT Director" (CWE-862/290);
+  - 10 concurrent allocations granted from a stock of 3 (CWE-362);
+  - a rejected ticket leaves the asset RESERVED forever (CWE-841).
+- **Data protection:**
+  - license keys in API responses, in logs and in plaintext at rest (CWE-200/532/312);
+  - IDs and stock levels leaked in error messages (CWE-209);
+  - the database reachable from the host with `helpdesk/helpdesk` (CWE-798).
+- **Abuse resistance:** CR/LF log forging (CWE-117), and request flooding with unbounded result sets (CWE-770).
+
+All 13 succeeded on Phase 2 and were blocked on Phase 3. **None of them was reported by ZAP, the fuzzer, Semgrep or SonarQube:** every one of these requests returns a normal-looking 2xx to a tool that does not know who is allowed to do what.
+
+### 3.2 Static vs. Dynamic Detection & Why the AI Agent Failed
+
+**SAST vs. DAST blind spots:**
+
+| Found by | What it caught |
+|---|---|
+| SAST (Semgrep, SonarQube) | Only supply-chain and container issues: mutable action tags, a CI input injection, a root container. Nothing in the Java code. |
+| DAST (ZAP, fuzzer) | Missing input validation (500s), missing headers. |
+| Manual review and penetration testing only | All eight logic and authorization flaws (M1-M8), the forged-token acceptance and the race condition. |
+
+The flaws that matter most were invisible to both tool families. They are correct-looking code that answers 200 to the wrong user. SQL injection was not exploitable at any layer, because the agent used JPA Criteria with bound parameters.
+
+**AI root-cause analysis (top 3), drafted from the PA2 code and session log:**
+1. **No access control at all (M2 → cases 3-7).** The functional prompt described what each role does but asked for no authentication. The agent treated roles as data (a `requesterRole` field, a `reviewedBy` string in the request body) rather than as identity. It chose the shortest path to green tests: a reviewer is whoever the client says it is.
+2. **Validation only where the spec gave an example (M1 → case 8; cases 1-2).** The agent added the checks the spec spelled out (allowed status transitions, enough stock to allocate) but put no bounds on quantities, amounts or string lengths. The missing length checks surfaced as 500s and the missing sign check as stock inflation.
+3. **Single-user, sequential reasoning about shared state (M3/M5 → cases 9, 13).** Allocation is written as read stock → check → write, with no locking. Reject only changes the ticket status. The agent implemented each transition on its own path and did not reason about concurrent requests or about undoing another state's side effects.
+
+## 4. Cross-Service Remediation & Swap Evaluation
+
+**Swap results** (`PA3/cross_service_remediation_analysis.md`): the same prompt sections 3.1-3.3 were applied unchanged to this repo and to Arshdeep Dhillon's Domain 1 service (Gradle, Java 17), with a service-specific section 3.4 for each. Both runs finished in one iteration.
+
+In the student's words (PA3 §4.1-4.3):
 
 > "Both runs covered everything they targeted in a single iteration. My repo had 10 specific findings with locations, so the agent had clear targets and I could check each one. Semgrep found nothing in Arshdeep's repo, so the agent worked only from the general constraints. One rule ended up partial: faculty download access only works in tests, because the course data doesn't load in Docker Compose."
 
-> "On Arshdeep's repo, the agent followed his repo's own agent rules over my prompt. It asked before committing, used his commit label and edited his AI logs."
+> "On Arshdeep's repo, the agent followed his repo's own agent rules over my prompt. It asked before committing, used his commit label and edited his AI logs. On mine, it rewrote 4 PA2 test assertions and edited the root README, which was outside the folder it was allowed to change. It also skipped the README line ranges the brief asks for."
 
-> "I only scanned Arshdeep's repo with Semgrep, and finding 0 doesn't mean there were no flaws."
+> "Keeping 3.1–3.3 generic and putting the service details in 3.4 made the same prompt work on both repos. … Next time I'd tell the agent to ignore repo-local agent instructions, list every required deliverable and say whether old test assertions can be changed."
 
-**What PA4 adds:**
-- The PA3 controls that were specific and testable in the prompt (asymmetric JWT, row-level checks, validation bounds, row locks) are exactly the ones that held under live attack here.
-- The prompt worked best where the triage gave concrete findings. On the peer repo, with no SAST findings, the agent relied on generic constraints and one rule ended up partial.
-- DAST alone would not have closed that gap. As section 5 shows, ZAP does not test who may do what.
+**Where the prompts generalized cleanly:**
+- The asymmetric JWT rules (C1/C2): both repos handled all 17 issuer tokens correctly.
+- Encryption of the sensitive field with an environment key (C6/C7).
+- Input validation (C8).
+- Rate limiting and paging (T1).
 
-## 8. Student conclusions
+PA4 confirms that on this repo these controls hold under live attack.
 
-*Written by the student (verbatim, two factual corrections suggested by the AI and accepted by the student: "10 allocation requests sent at the same time all went through" and "and some server errors on bad input").*
+**Where human intervention remained mandatory:**
+- **Row-level rules that depend on domain data:** the peer's faculty download rule worked only in tests.
+- **Agent scope:** test assertions changed, files edited outside the allowed folder, and the peer repo's own agent rules followed over the prompt.
+- **Required deliverables the agent skipped:** README line ranges, added afterwards.
+
+The student's PA4 reflection:
+
+> "Comparing my repo to Arshdeep's showed me how much detail matters. On my repo the agent had a list of exact findings and where they were, and those fixes held up when we attacked them. On his repo Semgrep found nothing, so the agent only had the general rules to go on, and one of the rules ended up only partly working."
+
+## 5. Architectural Recommendations for Autonomous DevSecOps
+
+SECTION5_BODY
+
+---
+
+### Student reflection (written by the student)
+
+*Verbatim, with two factual corrections suggested by the AI and accepted by the student: "10 allocation requests sent at the same time all went through" and "and some server errors on bad input".*
 
 Going into this project I assumed the AI would add basic security on its own, but it didn't. In Phase 2 I only asked for working code and passing tests, and that's all it did. The tests passed, but when we attacked it in PA4, all 8 of the logic flaws from my PA2 triage worked. Anyone could approve a ticket, the negative quantity turned 10 laptops into 15, and 10 allocation requests sent at the same time all went through from a stock of 3. In Phase 3, once I told the agent what security rules to follow, those same attacks were blocked. It was the same model both times, so most of the difference came from my prompt.
 
@@ -159,22 +187,21 @@ Comparing my repo to Arshdeep's showed me how much detail matters. On my repo th
 
 I also learned not to fully trust the agent's summary. In both runs it did things it wasn't supposed to, like editing files outside its folder, following the rules in Arshdeep's repo instead of mine, and changing some of the old tests. I only noticed because I went through the important files myself and re-ran the attacks. Overall, I think AI can help build secure code, but someone still has to give it clear security requirements and then check what it actually did.
 
-## 9. Limitations
+### Limitations
 
-- **Coverage of the API description:** the ZAP API definition was written by the agent from the controllers. Routes missing from it would not have been scanned. It covers all 13 operations (8 paths) in the two controllers plus health.
-- **Rate limit raised for DAST:** the secure DAST scans ran with the rate limit raised. Real attackers would see 429s much sooner.
-- **Where it ran:** all runtime results come from GitHub-hosted runners (ubuntu-latest), on fresh databases seeded with mock data. The race result (E9) depends on timing. It reproduced in both runs, but the exact lost-update count can vary.
-- **Peer repository:** it was only scanned with Semgrep and was not attacked at runtime in PA4.
+- **API description:** the ZAP API definition was written by the agent from the controllers. It covers all 13 operations (8 paths) plus health.
+- **Rate limit raised for scans:** the Phase 3 scans and the fuzzer ran with the rate limit raised.
+- **Where it ran:** all runtime results come from GitHub-hosted runners on fresh databases with mock data. The race (case 9) is timing-dependent, but it reproduced in every run.
+- **Peer repository:** it was assessed with Semgrep and the agent's report only, and was not attacked at runtime.
 
-## Appendix: where everything is
+### Appendix: where everything is
 
 | Item | Path |
 |---|---|
 | Side-by-side deployment | `PA4/deploy/` |
 | PoC script and raw results | `PA4/exploits/` |
-| ZAP tooling and API definition | `PA4/dast/`, `.github/workflows/pa4-dast.yml` |
-| ZAP raw reports + triage | `PA4/dast-scan-results/` |
+| ZAP tooling, OpenAPI, fuzzer | `PA4/dast/`, `.github/workflows/pa4-dast.yml` |
+| ZAP and fuzzer raw reports + triage | `PA4/dast-scan-results/` |
 | Exploit walk-throughs | `PA4/exploit-validation-log.md` |
 | Demo runbook | `PA4/demo/DEMO-RUNBOOK.md` |
-| AI session log | `PA4/.ai_logs/pa4-session-log.md` |
 | JWT / authorization line ranges | `PA3/secure-codebase/README.md` |

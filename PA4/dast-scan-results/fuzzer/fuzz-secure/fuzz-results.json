@@ -1,0 +1,15 @@
+{
+  "target": "secure",
+  "base": "http://localhost:8082",
+  "requests": 658,
+  "status_codes": {
+    "200": 94,
+    "201": 107,
+    "400": 451,
+    "403": 2,
+    "404": 2,
+    "409": 2
+  },
+  "unhandled_5xx": 0,
+  "crashes": []
+}

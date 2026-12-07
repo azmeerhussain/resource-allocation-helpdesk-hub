@@ -47,3 +47,32 @@ ZAP found none of the authorization flaws, logic flaws or the race condition tha
 - default database password
 
 It checks responses for known patterns, but it has no idea which user should be allowed to do what. Those were confirmed by the manual PoCs in `../exploit-validation-log.md` (12 attack groups, all exploited on naive and all blocked on secure).
+
+## API boundary fuzzer (`fuzzer/`)
+
+- **Tool:** `../dast/fuzz.py`, written by the AI using only the Python standard library.
+- **Run:** GitHub Actions run [47938723963](https://github.com/azmeerhussain/resource-allocation-helpdesk-hub/actions/runs/47938723963), commit `64553a0`, against fresh copies of both builds after the ZAP scans.
+- **ZAP in that run:** naive and two of the secure scans gave the same alerts as above. The secure admin-token scan did not start (ZAP daemon timeout), so the ZAP reports in this folder stay from run 47910985291.
+- **What it sends:** 658 requests per build. For every JSON field of every write endpoint and every query filter, it sends:
+  - negative, overflowing and zero numbers
+  - wrong JSON types
+  - 10,000-character strings
+  - NUL bytes
+  - SQL, path, format-string, CR/LF and HTML payloads
+  - malformed, deeply nested and 1 MB bodies
+
+| Build | Requests | Status codes | Unhandled 5xx |
+|---|---|---|---|
+| naive | 658 | 200 ×162, 201 ×164, 400 ×286, 404 ×2, 409 ×1, **500 ×43** | **43** |
+| secure (admin + faculty tokens) | 658 | 200 ×94, 201 ×107, 400 ×451, 403 ×2, 404 ×2, 409 ×2 | **0** |
+
+**Naive crash classes** (`fuzzer/fuzz-naive/fuzz-results.json` has each request):
+
+| Crash class | Count | Status |
+|---|---|---|
+| NUL byte | 21 | true positive |
+| 10,000-character strings | 15 | true positive |
+| out-of-range decimals in voucher fields | 6 | true positive |
+| 1 MB body | 1 | true positive |
+
+None of the 500 responses included a stack trace.
