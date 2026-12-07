@@ -1,0 +1,10 @@
+# AI Contribution Weight: [100%] AI Generated / [0%] Human Refactored
+# Tool: Claude (claude-opus-5-5), PA4 planning session (PA4/.ai_logs/pa4-session-log.md, PA4-01).
+# Purpose: PA4 deployment only. Lets the PA2 naive stack run next to the PA3 secure stack by moving the
+# app to host port 8081. Nothing else changes: the PA2 code, Dockerfile and compose file are used as tagged,
+# so PostgreSQL stays published on 5432 with the default password (that is the M8 attack surface under test).
+# Human review: pending
+services:
+  app:
+    ports: !override
+      - "8081:8080"

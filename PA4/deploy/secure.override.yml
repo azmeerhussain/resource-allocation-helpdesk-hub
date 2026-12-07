@@ -1,0 +1,9 @@
+# AI Contribution Weight: [100%] AI Generated / [0%] Human Refactored
+# Tool: Claude (claude-opus-5-5), PA4 planning session (PA4/.ai_logs/pa4-session-log.md, PA4-01).
+# Purpose: PA4 deployment only. Moves the PA3 secure app to host port 8082 (still bound to 127.0.0.1) so it
+# can run next to the naive stack. The token issuer stays on 127.0.0.1:9000. No other setting changes.
+# Human review: pending
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:8082:8080"
