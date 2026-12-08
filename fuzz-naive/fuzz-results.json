@@ -1,0 +1,317 @@
+{
+  "target": "naive",
+  "base": "http://localhost:8081",
+  "requests": 658,
+  "status_codes": {
+    "200": 162,
+    "201": 164,
+    "400": 286,
+    "404": 2,
+    "409": 1,
+    "500": 43
+  },
+  "unhandled_5xx": 43,
+  "crashes": [
+    {
+      "case": "asset.name=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.342+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.name=long_string_10k",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.347+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.name=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.350+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.name=null_byte",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.354+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.departmentProgram=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.607+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.departmentProgram=long_string_10k",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.612+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.departmentProgram=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.615+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.departmentProgram=null_byte",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.619+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.courseId=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.703+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.courseId=long_string_10k",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.708+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.courseId=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.712+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.courseId=null_byte",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.716+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.labId=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.824+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.labId=long_string_10k",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.829+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.labId=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.832+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.labId=null_byte",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.836+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.voucherBalance=long_max+1",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.875+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.voucherBalance=long_max+1",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.879+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.voucherBalance=huge_float",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.882+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.voucherBalance=huge_float",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.885+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.licenseKey=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.983+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.licenseKey=long_string_10k",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.987+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "asset.licenseKey=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.990+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "asset-update.licenseKey=null_byte",
+      "method": "PUT",
+      "path": "/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:14.993+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/6c5f5159-5e7e-4df3-b90d-6a3fda724832\"}"
+    },
+    {
+      "case": "ticket.requesterName=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.115+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.requesterName=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.118+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.courseId=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.158+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.courseId=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.161+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.labId=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.201+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.labId=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.204+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.projectName=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.243+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.projectName=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.245+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.justification=long_string_10k",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.288+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.justification=null_byte",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.291+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.items[0].voucherAmount=long_max+1",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.374+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "ticket.items[0].voucherAmount=huge_float",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:15.378+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "assets?departmentProgram=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets?departmentProgram=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:17.078+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "assets?courseId=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets?courseId=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:17.729+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "tickets?courseId=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets/tickets?courseId=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:17.732+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "assets?labId=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets?labId=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:17.755+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "tickets?labId=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets/tickets?labId=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:17.759+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    },
+    {
+      "case": "assets?q=null_byte",
+      "method": "GET",
+      "path": "/api/v1/assets?q=%00",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:18.115+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets\"}"
+    },
+    {
+      "case": "raw-body=big_1mb",
+      "method": "POST",
+      "path": "/api/v1/assets/tickets",
+      "status": 500,
+      "response": "{\"timestamp\":\"2026-12-08T02:12:20.671+00:00\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/v1/assets/tickets\"}"
+    }
+  ]
+}

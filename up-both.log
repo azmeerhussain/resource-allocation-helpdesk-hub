@@ -1,0 +1,449 @@
+created /home/runner/work/resource-allocation-helpdesk-hub/resource-allocation-helpdesk-hub/PA3/secure-codebase/.env with random values (git-ignored)
+== starting naive (PA2) on :8081
+ Image postgres:16-alpine Pulling 
+ 98e9a0326760 Pulling fs layer 0B
+ 881fc932939e Pulling fs layer 0B
+ 6cedc56424d1 Pulling fs layer 0B
+ 59b353deb50e Pulling fs layer 0B
+ 47714f1b82c2 Pulling fs layer 0B
+ cc382d912eb7 Pulling fs layer 0B
+ 576cb8ef4643 Pulling fs layer 0B
+ 8e5860b895ab Pulling fs layer 0B
+ b9f6a8f632b2 Pulling fs layer 0B
+ 7a36a4ed4172 Pulling fs layer 0B
+ b9f6a8f632b2 Download complete 0B
+ 6cedc56424d1 Download complete 0B
+ 59b353deb50e Download complete 0B
+ 98e9a0326760 Download complete 0B
+ 7a36a4ed4172 Download complete 0B
+ 881fc932939e Downloading 3.854MB
+ 47714f1b82c2 Download complete 0B
+ cc382d912eb7 Download complete 0B
+ 576cb8ef4643 Downloading 3.146MB
+ 8e5860b895ab Download complete 0B
+ 02682a6b40e8 Download complete 0B
+ dada3b93fb98 Downloading 598kB
+ 881fc932939e Download complete 0B
+ 576cb8ef4643 Downloading 29.36MB
+ 881fc932939e Extracting 1B
+ 576cb8ef4643 Downloading 54.53MB
+ dada3b93fb98 Download complete 0B
+ 881fc932939e Pull complete 0B
+ 576cb8ef4643 Downloading 81.79MB
+ 6cedc56424d1 Pull complete 0B
+ 59b353deb50e Pull complete 0B
+ 7a36a4ed4172 Pull complete 0B
+ cc382d912eb7 Pull complete 0B
+ 576cb8ef4643 Downloading 109.1MB
+ 576cb8ef4643 Download complete 0B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ b9f6a8f632b2 Pull complete 0B
+ 98e9a0326760 Pull complete 0B
+ 47714f1b82c2 Pull complete 0B
+ 8e5860b895ab Pull complete 0B
+ b9f6a8f632b2 Pull complete 0B
+ 98e9a0326760 Pull complete 0B
+ 47714f1b82c2 Pull complete 0B
+ 8e5860b895ab Pull complete 0B
+ 576cb8ef4643 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Image helpdesk-functional:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 670B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.72kB done
+#2 DONE 0.0s
+
+#3 [auth] library/maven:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#6 DONE 0.3s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#5 DONE 0.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 1.20kB done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 135.72kB 0.0s done
+#8 DONE 0.0s
+
+#9 [runtime 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#9 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#9 sha256:2db787ed6893691295d0621cc1eef284322e32579d35485522037222b0656ad6 2.46kB / 2.46kB 0.0s done
+#9 sha256:7c3a5aabfc1c1e68cd531da3cbb8ebaaafc5555be34c42d4b28a6c8759d6f17b 127B / 127B 0.0s done
+#9 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 22.02MB / 53.39MB 0.2s
+#9 sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 19.45MB / 19.45MB 0.2s
+#9 sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 19.45MB / 19.45MB 0.2s done
+#9 extracting sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda
+#9 sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 53.39MB / 53.39MB 0.4s done
+#9 extracting sha256:cb99678e5a4c511e3ce1704bb2dab11f55fdcb4884a6cb5f7f1d0331af55ebda 0.6s done
+#9 extracting sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15
+#9 ...
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.0s done
+#10 sha256:ac08ec036c80487483481b8b4099c337b9f50c5a6fa61a916e0714fd6a25808b 153B / 153B 0.0s done
+#10 sha256:100a2f749ec88b1edeb1a262140d5ff15deb223ddb60db02b007fbd02e430c01 850B / 850B 0.0s done
+#10 sha256:99f05f209f6fd19181ffd50612236193ad46991100ff9ffc79e5b5d7f15f0e06 2.28kB / 2.28kB 0.0s done
+#10 sha256:903243de14d5324cd69215ac4e249070a8a95725e01db0e0a8a7a91e819842a2 9.17MB / 9.17MB 0.1s done
+#10 sha256:14ea0157e6cfd88563f52f3de2252f96d1de76755323a4e666dc06bfdc169362 157B / 157B 0.0s done
+#10 sha256:52fd01a09145cd9d4a6b5a5e02abea836a1e0b59167645cb4945260b39389858 22.54MB / 22.54MB 0.2s done
+#10 sha256:fdf9441e6dddb8defe5d23ab009dd1a3d91ad4f953b4d53d9e904e1adcae03de 157.65MB / 157.65MB 0.8s done
+#10 sha256:380ab39b4f9f66f5491f1e6c6e1b00af781c9e67017d5194267c1eb1b1ea9d61 22.95MB / 22.95MB 0.2s done
+#10 sha256:d9d352c11bbd3880007953ed6eec1cbace76898828f3434984a0ca60672fdf5a 29.72MB / 29.72MB 0.2s done
+#10 extracting sha256:d9d352c11bbd3880007953ed6eec1cbace76898828f3434984a0ca60672fdf5a 1.0s done
+#10 DONE 1.6s
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:380ab39b4f9f66f5491f1e6c6e1b00af781c9e67017d5194267c1eb1b1ea9d61
+#10 ...
+
+#9 [runtime 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#9 extracting sha256:89406ef15e5060d1ed62be38f450c33ae6a7bee6e62288d1224878fb28ecee15 0.9s done
+#9 DONE 1.8s
+
+#9 [runtime 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#9 extracting sha256:7c3a5aabfc1c1e68cd531da3cbb8ebaaafc5555be34c42d4b28a6c8759d6f17b done
+#9 extracting sha256:2db787ed6893691295d0621cc1eef284322e32579d35485522037222b0656ad6 done
+#9 DONE 1.8s
+
+#11 [runtime 2/3] WORKDIR /app
+#11 ...
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:380ab39b4f9f66f5491f1e6c6e1b00af781c9e67017d5194267c1eb1b1ea9d61 0.7s done
+#10 DONE 2.3s
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:fdf9441e6dddb8defe5d23ab009dd1a3d91ad4f953b4d53d9e904e1adcae03de
+#10 ...
+
+#11 [runtime 2/3] WORKDIR /app
+#11 DONE 1.6s
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:fdf9441e6dddb8defe5d23ab009dd1a3d91ad4f953b4d53d9e904e1adcae03de 1.3s done
+#10 DONE 3.6s
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:14ea0157e6cfd88563f52f3de2252f96d1de76755323a4e666dc06bfdc169362 done
+#10 extracting sha256:99f05f209f6fd19181ffd50612236193ad46991100ff9ffc79e5b5d7f15f0e06 done
+#10 extracting sha256:52fd01a09145cd9d4a6b5a5e02abea836a1e0b59167645cb4945260b39389858
+#10 extracting sha256:52fd01a09145cd9d4a6b5a5e02abea836a1e0b59167645cb4945260b39389858 0.5s done
+#10 DONE 4.1s
+
+#10 [build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#10 extracting sha256:903243de14d5324cd69215ac4e249070a8a95725e01db0e0a8a7a91e819842a2 0.1s done
+#10 extracting sha256:100a2f749ec88b1edeb1a262140d5ff15deb223ddb60db02b007fbd02e430c01 done
+#10 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#10 extracting sha256:ac08ec036c80487483481b8b4099c337b9f50c5a6fa61a916e0714fd6a25808b done
+#10 DONE 4.2s
+
+#12 [build 2/6] WORKDIR /workspace
+#12 DONE 0.7s
+
+#13 [build 3/6] COPY pom.xml .
+#13 DONE 0.0s
+
+#14 [build 4/6] RUN mvn -B -q dependency:go-offline
+#14 DONE 23.1s
+
+#15 [build 5/6] COPY src ./src
+#15 DONE 0.1s
+
+#16 [build 6/6] RUN mvn -B -q package -DskipTests
+#16 DONE 6.5s
+
+#17 [runtime 3/3] COPY --from=build /workspace/target/helpdesk-hub-functional-*.jar app.jar
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.3s done
+#18 exporting manifest sha256:b82359290cb352150588a83636c14b6288dce9090de8addd2f8025f394ecaeac done
+#18 exporting config sha256:9143510bc3ace790fdc76ddf054512e06b9bb2d723adc05a58fa90cb80dbbfe9 done
+#18 exporting attestation manifest sha256:0464c8cd4cad6b34c6ec2e27453f6577b6f11205e2e925c1623e649735df2f3e done
+#18 exporting manifest list sha256:ef84e41dfcc89df9bc400118a5b06f91dc6047865a95dcf6b521f490e8bb0973 done
+#18 naming to docker.io/library/helpdesk-functional:local done
+#18 unpacking to docker.io/library/helpdesk-functional:local
+#18 unpacking to docker.io/library/helpdesk-functional:local 0.2s done
+#18 DONE 1.6s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image helpdesk-functional:local Built 
+ Network pa4-naive_default Creating 
+ Network pa4-naive_default Created 
+ Volume pa4-naive_helpdesk-data Creating 
+ Volume pa4-naive_helpdesk-data Created 
+ Container pa4-naive-db-1 Creating 
+ Container pa4-naive-db-1 Created 
+ Container pa4-naive-app-1 Creating 
+ Container pa4-naive-app-1 Created 
+ Container pa4-naive-db-1 Starting 
+ Container pa4-naive-db-1 Started 
+ Container pa4-naive-db-1 Waiting 
+ Container pa4-naive-db-1 Healthy 
+ Container pa4-naive-app-1 Starting 
+ Container pa4-naive-app-1 Started 
+ Container pa4-naive-app-1 Waiting 
+ Container pa4-naive-db-1 Waiting 
+ Container pa4-naive-db-1 Healthy 
+ Container pa4-naive-app-1 Healthy 
+== starting secure (PA3) on :8082
+ Image pa4-secure-token-issuer Building 
+ Image helpdesk-secure:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.29kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.17kB done
+#2 DONE 0.0s
+
+#3 [token-issuer internal] load build definition from Dockerfile
+#3 transferring dockerfile: 2.52kB done
+#3 DONE 0.0s
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [app internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#5 DONE 0.1s
+
+#6 [token-issuer internal] load metadata for docker.io/library/python:3.12-slim
+#6 ...
+
+#7 [app internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-21
+#7 DONE 0.1s
+
+#8 [app internal] load .dockerignore
+#8 transferring context: 1.39kB done
+#8 DONE 0.0s
+
+#9 [app build 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e
+#9 resolve docker.io/library/maven:3.9.9-eclipse-temurin-21@sha256:3a4ab3276a087bf276f79cae96b1af04f53731bec53fb2e651aca79e4b10211e 0.0s done
+#9 DONE 0.0s
+
+#10 [app runtime 1/5] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#10 CACHED
+
+#11 [app internal] load build context
+#11 transferring context: 315.17kB 0.0s done
+#11 DONE 0.0s
+
+#12 [app build 2/6] WORKDIR /workspace
+#12 CACHED
+
+#13 [app build 3/6] COPY pom.xml .
+#13 DONE 0.0s
+
+#14 [app build 4/6] RUN mvn -B -q dependency:go-offline
+#14 ...
+
+#6 [token-issuer internal] load metadata for docker.io/library/python:3.12-slim
+#6 DONE 0.3s
+
+#15 [token-issuer internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [token-issuer internal] load build context
+#16 transferring context: 24.59kB done
+#16 DONE 0.0s
+
+#17 [token-issuer 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#17 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#17 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+#17 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+#17 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.1s done
+#17 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.2s done
+#17 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#17 ...
+
+#18 [app runtime 2/5] RUN apk upgrade --no-cache
+#18 0.683 Preupgrading:
+#18 0.683 (1/2) Upgrading libapk (3.0.9-r0 -> 3.0.11-r0)
+#18 0.690 (2/2) Upgrading apk-tools (3.0.9-r0 -> 3.0.11-r0)
+#18 0.697 Executing busybox-1.37.0-r31.trigger
+#18 0.756 Continuing with the main upgrade transaction:
+#18 1.248 ( 1/10) Upgrading busybox (1.37.0-r31 -> 1.37.0-r32)
+#18 1.265   Executing busybox-1.37.0-r32.post-upgrade
+#18 1.331 ( 2/10) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r32)
+#18 1.333 ( 3/10) Upgrading libcrypto3 (3.5.9-r1 -> 3.5.10-r0)
+#18 1.377 ( 4/10) Upgrading libssl3 (3.5.9-r1 -> 3.5.10-r0)
+#18 1.389 ( 5/10) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r32)
+#18 1.393 ( 6/10) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+#18 1.397 ( 7/10) Upgrading libexpat (2.10.0-r0 -> 2.11.0-r0)
+#18 1.403 ( 8/10) Upgrading libffi (3.5.2-r1 -> 3.8.2-r0)
+#18 1.408 ( 9/10) Upgrading zstd-libs (1.5.7-r2 -> 1.6.0-r1)
+#18 1.420 (10/10) Upgrading openssl (3.5.9-r1 -> 3.5.10-r0)
+#18 1.430 Executing busybox-1.37.0-r32.trigger
+#18 1.437 Executing ca-certificates-20261020-r0.trigger
+#18 1.484 OK: 40.9 MiB in 73 packages
+#18 DONE 1.6s
+
+#19 [app runtime 3/5] RUN addgroup -S app && adduser -S -G app -H -s /sbin/nologin app
+#19 DONE 0.2s
+
+#14 [app build 4/6] RUN mvn -B -q dependency:go-offline
+#14 ...
+
+#20 [app runtime 4/5] WORKDIR /app
+#20 DONE 0.1s
+
+#17 [token-issuer 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#17 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 1.4s done
+#17 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+#17 DONE 1.8s
+
+#17 [token-issuer 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#17 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+#17 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.6s done
+#17 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233
+#17 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.0s done
+#17 DONE 2.4s
+
+#21 [token-issuer 2/5] RUN pip install --no-cache-dir cryptography==48.0.0
+#21 2.020 Collecting cryptography==48.0.0
+#21 2.060   Downloading cryptography-48.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+#21 2.194 Collecting cffi>=2.0.0 (from cryptography==48.0.0)
+#21 2.203   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#21 2.229 Collecting pycparser (from cffi>=2.0.0->cryptography==48.0.0)
+#21 2.238   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#21 2.251 Downloading cryptography-48.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+#21 2.297    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 166.4 MB/s eta 0:00:00
+#21 2.306 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#21 2.317 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#21 2.334 Installing collected packages: pycparser, cffi, cryptography
+#21 2.649 Successfully installed cffi-2.1.1 cryptography-48.0.0 pycparser-3.12
+#21 2.650 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#21 2.786 
+#21 2.786 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#21 2.786 [notice] To update, run: pip install --upgrade pip
+#21 DONE 3.0s
+
+#14 [app build 4/6] RUN mvn -B -q dependency:go-offline
+#14 ...
+
+#22 [token-issuer 3/5] RUN useradd --create-home --uid 10001 issuer  && mkdir -p /app/keys  && chown issuer /app/keys
+#22 DONE 0.2s
+
+#14 [app build 4/6] RUN mvn -B -q dependency:go-offline
+#14 ...
+
+#23 [token-issuer 4/5] WORKDIR /app
+#23 DONE 0.0s
+
+#24 [token-issuer 5/5] COPY mock_issuer.py .
+#24 DONE 0.0s
+
+#25 [token-issuer] exporting to image
+#25 exporting layers
+#25 exporting layers 1.1s done
+#25 exporting manifest sha256:a95bf31d3a62518c17573960b04a200310be778694c255f93bea87d0e61047dc done
+#25 exporting config sha256:b3d954d82729881b30c1724a68a40d2f213f2fe3f9f2a3ab81b56d9676e8316a done
+#25 exporting attestation manifest sha256:777e4287ca3c7b7d5d5929520ab9c9c309899a41d22e6795068f359b2c6cea01 done
+#25 exporting manifest list sha256:17e2ef1d378a832c04f095a75cf50315a50f94a83d8cac3ab2269eff52e99f99 done
+#25 naming to docker.io/library/pa4-secure-token-issuer:latest done
+#25 unpacking to docker.io/library/pa4-secure-token-issuer:latest
+#25 unpacking to docker.io/library/pa4-secure-token-issuer:latest 0.3s done
+#25 DONE 1.5s
+
+#26 [token-issuer] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#14 [app build 4/6] RUN mvn -B -q dependency:go-offline
+#14 DONE 23.5s
+
+#27 [app build 5/6] COPY src ./src
+#27 DONE 0.1s
+
+#28 [app build 6/6] RUN mvn -B -q package -DskipTests
+#28 DONE 7.2s
+
+#29 [app runtime 5/5] COPY --from=build --chown=root:root --chmod=0444 /workspace/target/helpdesk-hub-secure-*.jar app.jar
+#29 DONE 0.1s
+
+#30 [app] exporting to image
+#30 exporting layers
+#30 exporting layers 1.9s done
+#30 exporting manifest sha256:cf603651c5054427090448699a658cd2a6e223db141c78d382883ee74f90c25a done
+#30 exporting config sha256:fcb8d4ac14593cfda2a79a81772c1136ea6c56bd0a0f17fe115e212f988b0adf done
+#30 exporting attestation manifest sha256:70e548f4051b3e120602af9798ee58a9cc4726bd3d2d03075d2cce4aeff7c1c3 done
+#30 exporting manifest list sha256:0674fe92eb84e2916d69b771b3720259d0556d89c766500003b10aa1a0752e70 done
+#30 naming to docker.io/library/helpdesk-secure:local done
+#30 unpacking to docker.io/library/helpdesk-secure:local
+#30 unpacking to docker.io/library/helpdesk-secure:local 0.3s done
+#30 DONE 2.3s
+
+#31 [app] resolving provenance for metadata file
+#31 DONE 0.0s
+ Image pa4-secure-token-issuer Built 
+ Image helpdesk-secure:local Built 
+ Network pa4-secure_default Creating 
+ Network pa4-secure_default Created 
+ Volume pa4-secure_issuer-keys Creating 
+ Volume pa4-secure_issuer-keys Created 
+ Volume pa4-secure_helpdesk-data Creating 
+ Volume pa4-secure_helpdesk-data Created 
+ Container pa4-secure-db-1 Creating 
+ Container pa4-secure-token-issuer-1 Creating 
+ Container pa4-secure-token-issuer-1 Created 
+ Container pa4-secure-db-1 Created 
+ Container pa4-secure-app-1 Creating 
+ Container pa4-secure-app-1 Created 
+ Container pa4-secure-token-issuer-1 Starting 
+ Container pa4-secure-db-1 Starting 
+ Container pa4-secure-token-issuer-1 Started 
+ Container pa4-secure-db-1 Started 
+ Container pa4-secure-token-issuer-1 Waiting 
+ Container pa4-secure-db-1 Waiting 
+ Container pa4-secure-db-1 Healthy 
+ Container pa4-secure-token-issuer-1 Healthy 
+ Container pa4-secure-app-1 Starting 
+ Container pa4-secure-app-1 Started 
+ Container pa4-secure-db-1 Waiting 
+ Container pa4-secure-token-issuer-1 Waiting 
+ Container pa4-secure-app-1 Waiting 
+ Container pa4-secure-db-1 Healthy 
+ Container pa4-secure-token-issuer-1 Healthy 
+ Container pa4-secure-app-1 Healthy 
+
+NAMES                       IMAGE                       STATUS                        PORTS
+pa4-secure-app-1            helpdesk-secure:local       Up 10 seconds (healthy)       127.0.0.1:8082->8080/tcp
+pa4-secure-db-1             postgres:16-alpine          Up 21 seconds (healthy)       5432/tcp
+pa4-secure-token-issuer-1   pa4-secure-token-issuer     Up 21 seconds (healthy)       127.0.0.1:9000->9000/tcp
+pa4-naive-app-1             helpdesk-functional:local   Up About a minute (healthy)   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+pa4-naive-db-1              postgres:16-alpine          Up About a minute (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+
+naive : {"status":"UP"}
+secure: {"status":"UP"}
