@@ -4,6 +4,8 @@
 # (AssetController, TicketController) because neither variant ships springdoc. It is the input for
 # ZAP's API scan. The same routes exist in PA2 and PA3, so one file covers both. __SERVER__, __ASSET_ID__,
 # __TICKET_ID__ and __LICENSE_ID__ are replaced with real values by run-zap.sh before each scan.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 openapi: 3.0.3
 info:

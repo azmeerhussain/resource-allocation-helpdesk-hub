@@ -7,6 +7,8 @@
 # Any 5xx is an unhandled server error and is written out with the exact request that caused it.
 #   python3 fuzz.py <label> <base-url> <out-dir> [admin-token] [faculty-token]
 # Tokens are never written to the output.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 import json, sys, urllib.request, urllib.error, collections, os
 

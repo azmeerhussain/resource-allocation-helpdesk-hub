@@ -3,6 +3,8 @@
 # Purpose: PA4 deployment only. Lets the PA2 naive stack run next to the PA3 secure stack by moving the
 # app to host port 8081. Nothing else changes: the PA2 code, Dockerfile and compose file are used as tagged,
 # so PostgreSQL stays published on 5432 with the default password (that is the M8 attack surface under test).
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 services:
   app:

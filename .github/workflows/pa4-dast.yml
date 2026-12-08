@@ -4,6 +4,8 @@
 # runs the PoC exploit script against both, then OWASP ZAP API scans against both (secure scanned with no token, an admin token and a faculty token).
 # All results are uploaded as one artifact (pa4-dast-results).
 # Non-blocking: findings are recorded, never fail the job.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 name: PA4 DAST and exploit validation
 

@@ -5,6 +5,8 @@
 # one token, so with the limit on almost every active-scan payload would get 429 and never reach the code.
 # Raising the limit for the scan lets ZAP test the handlers themselves; the limiter is tested separately in
 # PA4/exploits (E12). This is stated in PA4/dast-scan-results/Readme.md.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 services:
   app:

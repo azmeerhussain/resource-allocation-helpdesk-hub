@@ -6,6 +6,8 @@
 # Writes HTML, JSON, Markdown and XML reports to $OUT (default PA4/dast-scan-results/<label>/).
 # Real IDs are filled into the spec first, so ZAP attacks existing records instead of only 404 paths.
 # The token is passed to ZAP through an environment variable and is never written to a file or the log.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 set -euo pipefail
 LABEL=$1; BASE=$2; TOKEN=${3:-}

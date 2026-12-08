@@ -5,6 +5,8 @@
 #   naive  (PA2/functional-codebase)  -> http://localhost:8081   (+ PostgreSQL on 5432, as shipped in PA2)
 #   secure (PA3/secure-codebase)      -> http://localhost:8082   (+ token issuer on 9000)
 # The secure stack needs a git-ignored .env; a throwaway one with random secrets is created if missing.
+# Verification: executed in GitHub Actions (runs 47910985291, 47938723963) against both live stacks, and in the student's Codespace during the demo. Confidence: High.
+# Human modifications: none (student did not edit this file).
 # Human review: pending
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
